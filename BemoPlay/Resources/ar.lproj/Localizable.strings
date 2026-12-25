@@ -186,6 +186,7 @@
 "eq.disabled.body" = "شغّل المعادل للتحكم في الصوت.";
 
 "album.song_count" = "%d ملفات";
+"album.song_count_one" = "ملف واحد";
 "album.play_all" = "تشغيل";
 "artist.albums" = "الألبومات";
 "artist.songs" = "الملفات";

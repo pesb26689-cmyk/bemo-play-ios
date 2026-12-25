@@ -18,7 +18,7 @@ struct AlbumDetailView: View {
                             Text(album.albumArtist)
                                 .font(BemoFont.caption(12))
                                 .foregroundStyle(BemoPalette.textSecondary)
-                            Text(app.tf("album.song_count", album.tracks.count))
+                            Text(app.trackCount(album.tracks.count))
                                 .font(BemoFont.mono(11))
                                 .foregroundStyle(BemoPalette.textTertiary)
                         }
@@ -58,7 +58,7 @@ struct ArtistDetailView: View {
                             Text(artist.name)
                                 .font(BemoFont.title(20))
                                 .foregroundStyle(BemoPalette.textPrimary)
-                            Text(app.tf("album.song_count", artist.songCount))
+                            Text(app.trackCount(artist.songCount))
                                 .font(BemoFont.caption(12))
                                 .foregroundStyle(BemoPalette.textSecondary)
                         }
@@ -139,7 +139,7 @@ struct PlaylistDetailView: View {
                                 Text(playlist.name)
                                     .font(BemoFont.title(20))
                                     .foregroundStyle(BemoPalette.textPrimary)
-                                Text(app.tf("album.song_count", playlist.trackIDs.count))
+                                Text(app.trackCount(playlist.trackIDs.count))
                                     .font(BemoFont.caption(12))
                                     .foregroundStyle(BemoPalette.textSecondary)
                             }

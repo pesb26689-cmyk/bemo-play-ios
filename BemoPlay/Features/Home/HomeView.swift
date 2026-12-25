@@ -164,7 +164,7 @@ struct HomeView: View {
                         NavigationLink {
                             PlaylistDetailView(playlistID: playlist.id)
                         } label: {
-                            listRow(title: playlist.name, subtitle: app.tf("album.song_count", playlist.trackIDs.count), systemImage: "music.note.list")
+                            listRow(title: playlist.name, subtitle: app.trackCount(playlist.trackIDs.count), systemImage: "music.note.list")
                         }
                         .buttonStyle(.plain)
                     }
@@ -192,7 +192,7 @@ struct HomeView: View {
                 NavigationLink {
                     ArtistDetailView(artist: artist)
                 } label: {
-                    listRow(title: artist.name, subtitle: app.tf("album.song_count", artist.songCount), systemImage: "person")
+                    listRow(title: artist.name, subtitle: app.trackCount(artist.songCount), systemImage: "person")
                 }
                 .buttonStyle(.plain)
             }

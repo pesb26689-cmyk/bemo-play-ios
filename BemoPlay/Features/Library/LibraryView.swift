@@ -158,7 +158,7 @@ struct LibraryView: View {
                                 .font(BemoFont.label(14))
                                 .foregroundStyle(BemoPalette.textPrimary)
                             Spacer()
-                            Text(app.tf("album.song_count", genre.tracks.count))
+                            Text(app.trackCount(genre.tracks.count))
                                 .font(BemoFont.caption(11))
                                 .foregroundStyle(BemoPalette.textSecondary)
                         }
@@ -231,7 +231,7 @@ struct LibraryView: View {
                                     .font(BemoFont.label(14))
                                     .foregroundStyle(BemoPalette.textPrimary)
                                     .lineLimit(1)
-                                Text(app.tf("album.song_count", playlist.trackIDs.count))
+                                Text(app.trackCount(playlist.trackIDs.count))
                                     .font(BemoFont.caption(11))
                                     .foregroundStyle(BemoPalette.textSecondary)
                             }
@@ -301,7 +301,7 @@ struct AlbumRow: View {
                     .lineLimit(1)
             }
             Spacer()
-            Text(app.tf("album.song_count", album.tracks.count))
+            Text(app.trackCount(album.tracks.count))
                 .font(BemoFont.mono(10))
                 .foregroundStyle(BemoPalette.textTertiary)
         }
@@ -333,7 +333,7 @@ struct ArtistRow: View {
                     .font(BemoFont.label(14))
                     .foregroundStyle(BemoPalette.textPrimary)
                     .lineLimit(1)
-                Text(app.tf("album.song_count", artist.songCount))
+                Text(app.trackCount(artist.songCount))
                     .font(BemoFont.caption(11))
                     .foregroundStyle(BemoPalette.textSecondary)
             }

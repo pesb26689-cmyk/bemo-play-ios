@@ -186,6 +186,7 @@
 "eq.disabled.body" = "Turn the equalizer on to shape the sound.";
 
 "album.song_count" = "%d songs";
+"album.song_count_one" = "1 song";
 "album.play_all" = "Play";
 "artist.albums" = "Albums";
 "artist.songs" = "Songs";

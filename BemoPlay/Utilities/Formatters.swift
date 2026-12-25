@@ -32,6 +32,10 @@ enum Formatters {
     }
 
     static func trackCount(_ count: Int, language: String) -> String {
+        if count == 1 {
+            let single = L10n.t("album.song_count_one", language: language)
+            if single != "album.song_count_one" { return single }
+        }
         let format = L10n.t("album.song_count", language: language)
         return String(format: format, count)
     }

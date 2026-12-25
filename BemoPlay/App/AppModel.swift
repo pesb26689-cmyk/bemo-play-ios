@@ -75,6 +75,11 @@ final class AppModel: ObservableObject {
         L10n.t(key, language: settings.language)
     }
 
+    /// "1 song" / "3 songs", in the current language.
+    func trackCount(_ count: Int) -> String {
+        Formatters.trackCount(count, language: settings.language)
+    }
+
     func tf(_ key: String, _ arguments: CVarArg...) -> String {
         String(format: t(key), locale: Locale(identifier: settings.language), arguments: arguments)
     }
