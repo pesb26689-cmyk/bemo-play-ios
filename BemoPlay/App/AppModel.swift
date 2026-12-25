@@ -6,7 +6,7 @@ import SwiftUI
 /// (current tab, full-screen player, toasts).
 @MainActor
 final class AppModel: ObservableObject {
-    let settings: SettingsStore
+    var settings: SettingsStore
     let library: LibraryStore
     let playlists: PlaylistStore
     let stats: StatsStore

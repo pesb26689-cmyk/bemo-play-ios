@@ -39,7 +39,7 @@ struct SearchView: View {
                         HStack(spacing: 10) {
                             Image(systemName: "magnifyingglass")
                                 .foregroundStyle(BemoPalette.textTertiary)
-                            TextField("", text: $query, prompt: Text(app.t("search.placeholder")).foregroundColor(BemoPalette.textTertiary))
+                            TextField("", text: $query, prompt: Text(app.t("search.placeholder")))
                                 .font(BemoFont.body(14))
                                 .foregroundStyle(BemoPalette.textPrimary)
                                 .autocorrectionDisabled()
@@ -163,13 +163,19 @@ struct StatsView: View {
         app.stats.topTracks(limit: 5).compactMap { app.library.track(id: $0.trackID) }
     }
 
-    private var topArtists: [(name: String, plays: Int)] {
+    struct ArtistPlays: Identifiable {
+        var id: String { name }
+        let name: String
+        let plays: Int
+    }
+
+    private var topArtists: [ArtistPlays] {
         var counts: [String: Int] = [:]
         for entry in app.stats.stats.tracks where entry.value.playCount > 0 {
             guard let track = app.library.track(id: entry.key) else { continue }
             counts[track.displayArtist, default: 0] += entry.value.playCount
         }
-        return counts.sorted { $0.value > $1.value }.prefix(5).map { (name: $0.key, plays: $0.value) }
+        return counts.sorted { $0.value > $1.value }.prefix(5).map { ArtistPlays(name: $0.key, plays: $0.value) }
     }
 
     var body: some View {
@@ -196,7 +202,7 @@ struct StatsView: View {
                         TrackList(tracks: topTracks)
                         SectionHeader(title: app.t("stats.top_artists"))
                         VStack(spacing: 8) {
-                            ForEach(topArtists, id: \.name) { entry in
+                            ForEach(topArtists) { entry in
                                 HStack {
                                     Text(entry.name)
                                         .font(BemoFont.label(14))

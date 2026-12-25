@@ -257,9 +257,11 @@ struct HomeView: View {
     @ViewBuilder private var recentSection: some View {
         if !app.library.tracks.isEmpty {
             VStack(alignment: .leading, spacing: 10) {
-                SectionHeader(title: app.t("home.recently_played")) {
-                    app.tab = .library
-                } actionTitle: app.t("nav.library")
+                SectionHeader(
+                    title: app.t("home.recently_played"),
+                    actionTitle: app.t("nav.library"),
+                    action: { app.tab = .library }
+                )
                 TrackList(tracks: recentTracks)
             }
         }

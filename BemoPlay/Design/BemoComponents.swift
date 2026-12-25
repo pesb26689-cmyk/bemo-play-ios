@@ -105,8 +105,8 @@ struct BemoChip: View {
 
 struct SectionHeader: View {
     let title: String
-    var action: (() -> Void)? = nil
     var actionTitle: String? = nil
+    var action: (() -> Void)? = nil
 
     var body: some View {
         HStack {

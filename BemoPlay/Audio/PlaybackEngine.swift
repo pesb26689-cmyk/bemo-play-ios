@@ -68,11 +68,12 @@ final class PlaybackEngine: NSObject, ObservableObject {
         engine.attach(subMixer)
         engine.attach(equalizer)
         for player in players { engine.attach(player) }
+        let standard = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 2)
         for index in 0..<players.count {
-            engine.connect(players[index], to: subMixer, format: nil)
+            engine.connect(players[index], to: subMixer, format: standard)
         }
-        engine.connect(subMixer, to: equalizer, format: nil)
-        engine.connect(equalizer, to: engine.mainMixerNode, format: nil)
+        engine.connect(subMixer, to: equalizer, format: standard)
+        engine.connect(equalizer, to: engine.mainMixerNode, format: standard)
         equalizer.bypass = true
         engine.prepare()
     }
@@ -344,7 +345,8 @@ final class PlaybackEngine: NSObject, ObservableObject {
     private func tick() {
         guard isPlaying else { return }
         currentTime = liveTime()
-        if !crossfading, let next = upcomingTrackForTransition(), let settings {
+        let currentSettings = settings
+        if !crossfading, let next = upcomingTrackForTransition(), let settings = currentSettings {
             let remaining = duration - currentTime
             if settings.crossfadeSeconds > 0, remaining <= settings.crossfadeSeconds, remaining > 0.05 {
                 startCrossfade(to: next, seconds: settings.crossfadeSeconds)
@@ -382,14 +384,13 @@ final class PlaybackEngine: NSObject, ObservableObject {
 
         crossfading = true
         crossfadeTarget = track
-        let steps = max(8, Int(seconds * 20))
-        var step = 0
+        let started = Date()
+        let duration = max(0.2, seconds)
         crossfadeTimer?.invalidate()
-        let timer = Timer(timeInterval: seconds / Double(steps), repeats: true) { [weak self] timer in
+        let timer = Timer(timeInterval: 0.05, repeats: true) { [weak self] timer in
             Task { @MainActor [weak self] in
                 guard let self else { timer.invalidate(); return }
-                step += 1
-                let progress = min(1.0, Double(step) / Double(steps))
+                let progress = min(1.0, Date().timeIntervalSince(started) / duration)
                 self.players[old].volume = Float(1 - progress)
                 self.players[new].volume = Float(progress)
                 if progress >= 1 {

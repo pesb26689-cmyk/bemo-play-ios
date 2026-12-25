@@ -54,10 +54,6 @@ final class LyricsStore: ObservableObject {
         cache[track.id] = nil
     }
 
-    func hasLyrics(for track: Track, fileURL: URL) async -> Bool {
-        !(await lyrics(for: track, fileURL: fileURL)).isEmpty
-    }
-
     private func editedURL(for track: Track) -> URL {
         editedDirectory.appendingPathComponent("\(track.id).lrc")
     }
