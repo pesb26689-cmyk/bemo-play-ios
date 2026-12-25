@@ -205,6 +205,7 @@ final class EqualizerSettingsTests: XCTestCase {
     }
 }
 
+@MainActor
 final class DailyMixTests: XCTestCase {
     private func track(_ title: String, artist: String, genre: String = "Pop", path: String) -> Track {
         Track(
