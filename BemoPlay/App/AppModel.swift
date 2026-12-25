@@ -200,6 +200,13 @@ final class AppModel: ObservableObject {
         play(tracks: mix.tracks, startAt: 0)
     }
 
+    /// Saves an edit to a track's information and, when that track is the one
+    /// playing, updates what the player shows.
+    func saveTrackInfo(_ override: TrackOverride, for track: Track) async {
+        await library.saveOverride(override, for: track)
+        if player.currentTrack?.id == track.id { player.refreshCurrentTrack() }
+    }
+
     func beginEditing(_ track: Track) {
         editingTrack = track
     }

@@ -114,7 +114,7 @@ struct EditSongSheet: View {
             genre: genre
         )
         Task {
-            await app.library.saveOverride(override, for: track)
+            await app.saveTrackInfo(override, for: track)
             isSaving = false
             app.editingTrack = nil
             dismiss()
@@ -126,7 +126,7 @@ struct EditSongSheet: View {
         guard !isSaving else { return }
         isSaving = true
         Task {
-            await app.library.saveOverride(TrackOverride(), for: track)
+            await app.saveTrackInfo(TrackOverride(), for: track)
             isSaving = false
             app.editingTrack = nil
             dismiss()

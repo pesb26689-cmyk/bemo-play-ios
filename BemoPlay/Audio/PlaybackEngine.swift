@@ -486,6 +486,14 @@ final class PlaybackEngine: ObservableObject {
         return true
     }
 
+    /// Picks up metadata the library just changed (a song info edit) without
+    /// interrupting playback.
+    func refreshCurrentTrack() {
+        guard let id = currentTrack?.id, let library, let updated = library.track(id: id) else { return }
+        currentTrack = updated
+        updateNowPlaying()
+    }
+
     // MARK: - Equalizer
 
     func applyEqualizer(enabled: Bool, gains: [Double]) {
