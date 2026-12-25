@@ -82,13 +82,13 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         XCTAssertEqual(app.staticTexts["player.title"].label, "Morning Light")
         attach(app, "en-05-player")
 
+        // Tapping a song starts playback, so the clock must already be moving.
         let elapsed = app.staticTexts["player.elapsed"]
         XCTAssertTrue(elapsed.waitForExistence(timeout: 10))
-        app.buttons["player.playPause"].tap()
         let start = elapsed.label
-        Thread.sleep(forTimeInterval: 3.0)
+        Thread.sleep(forTimeInterval: 3.5)
         let playing = elapsed.label
-        XCTAssertNotEqual(start, playing, "elapsed time advances while playing")
+        XCTAssertNotEqual(start, playing, "elapsed time advances while playing (was \(start))")
         attach(app, "en-06-player-playing")
 
         // Pause freezes the clock
@@ -190,7 +190,6 @@ final class BemoPlayWalkthroughTests: XCTestCase {
 
         app.buttons["song.row.Morning Light"].tap()
         XCTAssertTrue(app.staticTexts["player.title"].waitForExistence(timeout: 10))
-        app.buttons["player.playPause"].tap()
         Thread.sleep(forTimeInterval: 2.0)
         attach(app, "ar-03-player")
 

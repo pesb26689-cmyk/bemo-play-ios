@@ -50,10 +50,10 @@ enum TestAudioFactory {
     /// The fixture set the UI tests seed into the library.
     static func seedDefaultLibrary(in directory: URL) throws {
         let specs: [Spec] = [
-            .init(fileName: "Nour - Morning Light.wav", seconds: 6, frequency: 440),
-            .init(fileName: "Nour - Desert Wind.wav", seconds: 5, frequency: 523.25),
-            .init(fileName: "Kareem - Night Drive.wav", seconds: 7, frequency: 349.23),
-            .init(fileName: "Kareem - Silver Line.wav", seconds: 4, frequency: 392)
+            .init(fileName: "Nour - Morning Light.wav", seconds: 26, frequency: 440),
+            .init(fileName: "Nour - Desert Wind.wav", seconds: 18, frequency: 523.25),
+            .init(fileName: "Kareem - Night Drive.wav", seconds: 32, frequency: 349.23),
+            .init(fileName: "Kareem - Silver Line.wav", seconds: 20, frequency: 392)
         ]
         for spec in specs { try write(spec, to: directory) }
         // A real .lrc sidecar so the lyrics screen is exercised with synced lyrics.
