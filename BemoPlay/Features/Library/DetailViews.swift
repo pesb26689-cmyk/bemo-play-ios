@@ -119,6 +119,7 @@ struct PlaylistDetailView: View {
     @EnvironmentObject private var app: AppModel
     let playlistID: String
     @State private var showRename = false
+    @State private var showAddSongs = false
     @State private var draftName = ""
 
     private var playlist: Playlist? { app.playlists.playlist(id: playlistID) }
@@ -143,6 +144,18 @@ struct PlaylistDetailView: View {
                                     .foregroundStyle(BemoPalette.textSecondary)
                             }
                             Spacer()
+                            Button {
+                                showAddSongs = true
+                            } label: {
+                                Image(systemName: "plus")
+                                    .font(.system(size: 15, weight: .bold))
+                                    .foregroundStyle(.white)
+                                    .frame(width: 34, height: 34)
+                                    .background(Circle().fill(BemoGradient.brand))
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityIdentifier("playlist.addSongs")
+                            .accessibilityLabel(app.t("playlist.add_songs"))
                             Menu {
                                 Button(app.t("common.rename")) {
                                     draftName = playlist.name
@@ -186,6 +199,10 @@ struct PlaylistDetailView: View {
         }
         .navigationTitle(playlist?.name ?? app.t("library.tab.playlists"))
         .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showAddSongs) {
+            AddSongsSheet(playlistID: playlistID)
+                .environmentObject(app)
+        }
         .alert(app.t("common.rename"), isPresented: $showRename) {
             TextField(app.t("playlist.name_placeholder"), text: $draftName)
             Button(app.t("common.cancel"), role: .cancel) {}
@@ -193,5 +210,85 @@ struct PlaylistDetailView: View {
                 if let playlist { app.playlists.rename(playlist, to: draftName) }
             }
         }
+    }
+}
+
+/// Lets the user put library files into a playlist from the playlist itself,
+/// instead of only through the song menu in the library.
+struct AddSongsSheet: View {
+    @EnvironmentObject private var app: AppModel
+    @Environment(\.dismiss) private var dismiss
+    let playlistID: String
+
+    private var playlist: Playlist? { app.playlists.playlist(id: playlistID) }
+
+    var body: some View {
+        NavigationStack {
+            BemoBackground {
+                ScrollView {
+                    VStack(spacing: 2) {
+                        if app.library.tracks.isEmpty {
+                            EmptyStateCard(
+                                title: app.t("library.empty.title"),
+                                message: app.t("library.empty.body"),
+                                systemImage: "music.note.list"
+                            )
+                        } else {
+                            ForEach(app.library.tracks) { track in
+                                row(track)
+                            }
+                        }
+                    }
+                    .padding(18)
+                }
+                .scrollIndicators(.hidden)
+            }
+            .navigationTitle(app.t("playlist.add_songs"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(app.t("common.done")) { dismiss() }
+                        .accessibilityIdentifier("playlist.addSongs.done")
+                }
+            }
+        }
+        .captureForUITest("11-add-songs")
+    }
+
+    private func row(_ track: Track) -> some View {
+        let inPlaylist = playlist?.trackIDs.contains(track.id) ?? false
+        return Button {
+            guard let playlist = playlist else { return }
+            let added = app.playlists.add(trackID: track.id, to: playlist)
+            app.showToast(added ? app.t("playlist.added") : app.t("playlist.already_added"))
+        } label: {
+            HStack(spacing: 12) {
+                ArtworkView(data: app.library.artworkData(for: track), seed: track.displayAlbum, corner: 12)
+                    .frame(width: 42, height: 42)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(track.title)
+                        .font(BemoFont.label(14))
+                        .foregroundStyle(BemoPalette.textPrimary)
+                        .lineLimit(1)
+                    Text(track.displayArtist)
+                        .font(BemoFont.caption(11))
+                        .foregroundStyle(BemoPalette.textSecondary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 6)
+                Image(systemName: inPlaylist ? "checkmark.circle.fill" : "plus.circle")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(inPlaylist ? BemoPalette.accentSoft : BemoPalette.textTertiary)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                RoundedRectangle(cornerRadius: 18, style: .continuous)
+                    .fill(inPlaylist ? BemoPalette.cardElevated : BemoPalette.card.opacity(0.75))
+            )
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier("playlist.addSong.\(track.title)")
     }
 }

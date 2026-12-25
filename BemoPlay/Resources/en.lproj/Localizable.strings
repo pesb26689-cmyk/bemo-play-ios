@@ -141,6 +141,7 @@
 "playlist.empty" = "This playlist is empty";
 "playlist.empty.body" = "Add songs from the library menu.";
 "playlist.add_to" = "Add to playlist";
+"playlist.add_songs" = "Add songs";
 "playlist.delete_confirm" = "Delete this playlist? The songs stay in your library.";
 "playlist.created" = "Playlist created";
 "playlist.added" = "Added to playlist";

@@ -8,7 +8,7 @@ on:
 
 concurrency:
   group: ios-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   build-and-test:
@@ -70,7 +70,15 @@ jobs:
             -only-testing:BemoPlayUITests \
             -resultBundlePath TestResults/ui.xcresult \
             CODE_SIGNING_ALLOWED=NO \
-            | tee ui.log | tail -80
+            | tee ui.log | tail -400
+
+      - name: Report test failures
+        if: always()
+        run: |
+          echo "== failing assertions and errors"
+          grep -aE "error:|Assertion Failure|XCTAssert|failed - |Failing tests|^Test Case " ui.log | tail -60 || echo "no matching lines in ui.log"
+          echo "== last lines of ui.log"
+          tail -30 ui.log || true
 
       - name: Collect app screenshots from the simulator
         if: always()

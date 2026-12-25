@@ -141,6 +141,7 @@
 "playlist.empty" = "هذه القائمة فارغة";
 "playlist.empty.body" = "أضف ملفات من قائمة المكتبة.";
 "playlist.add_to" = "أضف إلى قائمة تشغيل";
+"playlist.add_songs" = "إضافة ملفات";
 "playlist.delete_confirm" = "حذف هذه القائمة؟ الملفات تبقى في مكتبتك.";
 "playlist.created" = "تم إنشاء القائمة";
 "playlist.added" = "تمت الإضافة إلى القائمة";

@@ -249,6 +249,7 @@ struct LibraryView: View {
                         )
                     }
                     .buttonStyle(.plain)
+                    .accessibilityIdentifier("playlist.row.\(playlist.name)")
                 }
             }
         }

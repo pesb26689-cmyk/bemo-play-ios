@@ -56,6 +56,16 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         return false
     }
 
+
+    /// Taps the first element carrying this accessibility identifier, whatever its
+    /// element type turns out to be.
+    private func tapIdentifier(_ app: XCUIApplication, _ identifier: String, timeout: TimeInterval = 10) -> Bool {
+        let element = app.descendants(matching: .any).matching(identifier: identifier).firstMatch
+        guard element.waitForExistence(timeout: timeout) else { return false }
+        element.tap()
+        return true
+    }
+
     private func anyLyricLineVisible(_ app: XCUIApplication) -> Bool {
         let lines = [
             "Morning light upon the wall",
@@ -159,29 +169,37 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["Road Trip"].waitForExistence(timeout: 10), "playlist was created")
         attach(app, "en-11-playlists")
 
+        // The song menu is a system platter outside the app's accessibility tree:
+        // record that it opens with every action, then dismiss it and add the song
+        // through the playlist's own Add songs sheet.
         app.buttons["library.tab.songs"].tap()
         app.buttons["song.menu.Morning Light"].tap()
-        Thread.sleep(forTimeInterval: 1.0)
+        Thread.sleep(forTimeInterval: 1.5)
         attach(app, "en-12-song-menu")
-        let openedPlaylistMenu = tapAny(app, ["Add to playlist"])
-        if openedPlaylistMenu {
-            let added = tapAny(app, ["Road Trip"])
-            attach(app, "en-13-add-to-playlist")
-            app.buttons["library.tab.playlists"].tap()
-            if added, tapAny(app, ["Road Trip"]) {
-                XCTAssertTrue(
-                    app.buttons["song.row.Morning Light"].waitForExistence(timeout: 10),
-                    "song is inside the playlist"
-                )
-            }
-            attach(app, "en-14-playlist-detail")
-        } else {
-            // Menu layout can differ between iOS versions; record it and move on.
-            attach(app, "en-13-song-menu-open")
-            app.buttons["library.tab.playlists"].tap()
-            _ = tapAny(app, ["Road Trip"])
-            attach(app, "en-14-playlist-detail")
+        // Dismiss the platter: tap empty space until the tabs are reachable again.
+        for _ in 0..<3 where !app.buttons["library.tab.playlists"].isHittable {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.73)).tap()
+            Thread.sleep(forTimeInterval: 1.2)
         }
+        XCTAssertTrue(app.buttons["library.tab.playlists"].isHittable, "the song menu closed")
+
+        app.buttons["library.tab.playlists"].tap()
+        XCTAssertTrue(tapIdentifier(app, "playlist.row.Road Trip"), "the playlist row opens")
+        XCTAssertTrue(app.buttons["playlist.addSongs"].waitForExistence(timeout: 10), "playlist offers Add songs")
+        app.buttons["playlist.addSongs"].tap()
+        XCTAssertTrue(
+            app.buttons["playlist.addSong.Morning Light"].waitForExistence(timeout: 10),
+            "the add-songs sheet lists the library"
+        )
+        app.buttons["playlist.addSong.Morning Light"].tap()
+        Thread.sleep(forTimeInterval: 1.0)
+        attach(app, "en-13-add-songs")
+        app.buttons["playlist.addSongs.done"].tap()
+        XCTAssertTrue(
+            app.buttons["song.row.Morning Light"].waitForExistence(timeout: 10),
+            "the song is inside the playlist"
+        )
+        attach(app, "en-14-playlist-detail")
 
         // Settings
         app.buttons["nav.home"].tap()
