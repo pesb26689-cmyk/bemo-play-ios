@@ -58,6 +58,7 @@ jobs:
             | tee unit.log | tail -60
 
       - name: UI tests on the simulator
+        if: always()
         run: |
           set -o pipefail
           xcodebuild test \

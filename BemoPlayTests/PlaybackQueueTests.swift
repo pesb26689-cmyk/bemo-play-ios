@@ -219,8 +219,17 @@ final class SettingsStoreTests: XCTestCase {
 }
 
 final class LocalizationTests: XCTestCase {
+    /// The unit tests run inside the app bundle, but `Bundle.main` is the test runner,
+    /// so the host app is found by walking up from the test bundle
+    /// (`<App>.app/PlugIns/<Tests>.xctest`).
+    private var appBundle: Bundle {
+        let testBundle = Bundle(for: LocalizationTests.self)
+        let appURL = testBundle.bundleURL.deletingLastPathComponent().deletingLastPathComponent()
+        return Bundle(url: appURL) ?? .main
+    }
+
     private func keys(for language: String) -> Set<String> {
-        guard let path = Bundle.main.path(forResource: language, ofType: "lproj"),
+        guard let path = appBundle.path(forResource: language, ofType: "lproj"),
               let bundle = Bundle(path: path),
               let stringsPath = bundle.path(forResource: "Localizable", ofType: "strings"),
               let contents = try? String(contentsOfFile: stringsPath, encoding: .utf8) else {
@@ -247,7 +256,7 @@ final class LocalizationTests: XCTestCase {
 
     func testNoEmptyTranslations() {
         for language in ["en", "ar"] {
-            guard let path = Bundle.main.path(forResource: language, ofType: "lproj"),
+            guard let path = appBundle.path(forResource: language, ofType: "lproj"),
                   let bundle = Bundle(path: path) else { return XCTFail("missing \(language) bundle") }
             for key in keys(for: language) {
                 let value = bundle.localizedString(forKey: key, value: nil, table: nil)
