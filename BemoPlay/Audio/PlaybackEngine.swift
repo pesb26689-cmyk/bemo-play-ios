@@ -6,7 +6,7 @@ import MediaPlayer
 /// preloaded (gapless) or overlapped (crossfade), a five band equalizer, and
 /// Now Playing / remote command integration.
 @MainActor
-final class PlaybackEngine: NSObject, ObservableObject {
+final class PlaybackEngine: ObservableObject {
     // Published state for the UI
     @Published private(set) var currentTrack: Track?
     @Published private(set) var isPlaying = false
@@ -54,9 +54,8 @@ final class PlaybackEngine: NSObject, ObservableObject {
     private var engineStarted = false
     private var lastRegisteredSeconds: Double = 0
 
-    override init() {
+    init() {
         self.queue = PlaybackQueue(trackIDs: [])
-        super.init()
         configureGraph()
         observeAudioSession()
         NowPlayingCenter.shared.attach(engine: self)
@@ -500,31 +499,32 @@ final class PlaybackEngine: NSObject, ObservableObject {
 
     // MARK: - Audio session
 
+    private var sessionObservers: [NSObjectProtocol] = []
+
     private func observeAudioSession() {
         let center = NotificationCenter.default
-        center.addObserver(self, selector: #selector(handleInterruption(_:)), name: AVAudioSession.interruptionNotification, object: nil)
-        center.addObserver(self, selector: #selector(handleRouteChange(_:)), name: AVAudioSession.routeChangeNotification, object: nil)
-    }
-
-    @objc private func handleInterruption(_ notification: Notification) {
-        guard let info = notification.userInfo,
-              let raw = info[AVAudioSessionInterruptionTypeKey] as? UInt,
-              let type = AVAudioSession.InterruptionType(rawValue: raw) else { return }
-        Task { @MainActor in
-            if type == .began {
-                self.pause()
-            } else if let optionsRaw = info[AVAudioSessionInterruptionOptionKey] as? UInt,
-                      AVAudioSession.InterruptionOptions(rawValue: optionsRaw).contains(.shouldResume) {
-                self.resume()
+        let interruption = center.addObserver(forName: AVAudioSession.interruptionNotification, object: nil, queue: .main) { [weak self] notification in
+            guard let info = notification.userInfo,
+                  let raw = info[AVAudioSessionInterruptionTypeKey] as? UInt,
+                  let type = AVAudioSession.InterruptionType(rawValue: raw) else { return }
+            let optionsRaw = info[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
+            let shouldResume = AVAudioSession.InterruptionOptions(rawValue: optionsRaw).contains(.shouldResume)
+            Task { @MainActor [weak self] in
+                guard let self else { return }
+                if type == .began {
+                    self.pause()
+                } else if shouldResume {
+                    self.resume()
+                }
             }
         }
-    }
-
-    @objc private func handleRouteChange(_ notification: Notification) {
-        guard let info = notification.userInfo,
-              let raw = info[AVAudioSessionRouteChangeReasonKey] as? UInt,
-              let reason = AVAudioSession.RouteChangeReason(rawValue: raw),
-              reason == .oldDeviceUnavailable else { return }
-        Task { @MainActor in self.pause() }
+        let route = center.addObserver(forName: AVAudioSession.routeChangeNotification, object: nil, queue: .main) { [weak self] notification in
+            guard let info = notification.userInfo,
+                  let raw = info[AVAudioSessionRouteChangeReasonKey] as? UInt,
+                  let reason = AVAudioSession.RouteChangeReason(rawValue: raw),
+                  reason == .oldDeviceUnavailable else { return }
+            Task { @MainActor [weak self] in self?.pause() }
+        }
+        sessionObservers = [interruption, route]
     }
 }
