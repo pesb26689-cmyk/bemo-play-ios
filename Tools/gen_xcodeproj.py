@@ -94,6 +94,13 @@ def main():
         project.build_file(APP, path, "folder.assetcatalog")
     for path in test_swift:
         project.build_file(TESTS, path)
+    # The unit tests compile the app sources into their own bundle instead of using
+    # `@testable import` (the generated project does not emit an importable app
+    # module). The @main entry point is left out so the bundle has no main symbol.
+    for path in app_swift:
+        if os.path.basename(path) == "BemoPlayApp.swift":
+            continue
+        project.build_file(TESTS, path)
     for path in uitest_swift:
         project.build_file(UITESTS, path)
 
@@ -211,7 +218,7 @@ def main():
     app_sources = phase(APP, "sources", app_swift, "Sources")
     app_resources = phase(APP, "resources", app_strings + app_assets, "Resources")
     app_frameworks = phase(APP, "frameworks", [], "Frameworks")
-    test_sources = phase(TESTS, "sources", test_swift, "Sources")
+    test_sources = phase(TESTS, "sources", test_swift + [p for p in app_swift if (TESTS, p) in project.build_files], "Sources")
     test_frameworks = phase(TESTS, "frameworks", [], "Frameworks")
     uitest_sources = phase(UITESTS, "sources", uitest_swift, "Sources")
     uitest_frameworks = phase(UITESTS, "frameworks", [], "Frameworks")

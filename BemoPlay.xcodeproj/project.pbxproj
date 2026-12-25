@@ -83,6 +83,40 @@
 		4BB1CCA8183EFA781F50F6A4 /* LRCParserTests.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = C33467DF511F16617F0C6D1E /* LRCParserTests.swift */; };
 		0DE9D27FCBA9EFD114371A19 /* PlaybackQueueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlaybackQueueTests.swift"; path = "PlaybackQueueTests.swift"; sourceTree = "<group>"; };
 		28E125791DB6440DAC51B013 /* PlaybackQueueTests.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 0DE9D27FCBA9EFD114371A19 /* PlaybackQueueTests.swift */; };
+		1D1D69E21D5623EAFAB8FBAA /* AppModel.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = D9BD2421D35C7A8242C7569F /* AppModel.swift */; };
+		883E8181B1AEB46C58132D2A /* RootView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 749E527A6B38E5408BCD8E2F /* RootView.swift */; };
+		27DF30F88727328C5FF056A8 /* UITestSupport.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 71FDF9A40AD7F3ED4FE797FB /* UITestSupport.swift */; };
+		54553931FFD7F383B107026A /* NowPlayingCenter.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = A4ECD13088B8FE50318A330F /* NowPlayingCenter.swift */; };
+		4AC32BDA42E3732626DAB083 /* PlaybackEngine.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 9D43D169D001479317A301E1 /* PlaybackEngine.swift */; };
+		41BA821FA2A6941B44C82D58 /* PlaybackQueue.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 639E255B139FAD379C88A025 /* PlaybackQueue.swift */; };
+		D3493C00965B3CDE3B645AEB /* BemoBackground.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 3B999BE463F07C3C3B7049D3 /* BemoBackground.swift */; };
+		336D662C6C5CC2872451BD10 /* BemoComponents.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 5F140739F23DE46CE8269B24 /* BemoComponents.swift */; };
+		3E44377310EC5DB16C85BDDA /* BemoTheme.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 2E68E3F09100D32DF8A5713F /* BemoTheme.swift */; };
+		C831F2B1F0BB61D9DE6561A8 /* SongRow.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = CEAC2608A5113323F80A0D55 /* SongRow.swift */; };
+		FA6E8E8C457706F99C402572 /* HomeView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = EC26A3025EA9E50881CFBF9A /* HomeView.swift */; };
+		5EF711E967D35D13623D9B01 /* DetailViews.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = F62A0A2B73A6978E078817A0 /* DetailViews.swift */; };
+		48A4D822A37BC0A361AF4472 /* LibraryView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 4AA4DCA614188D491F4776FD /* LibraryView.swift */; };
+		8187D25698F01C05C9590AC8 /* LyricsView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 7A4CB75D7C18218BC412A18E /* LyricsView.swift */; };
+		756D85871B1F43767AC52410 /* PlayerView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = A82CFB0096FF51FF1073CB71 /* PlayerView.swift */; };
+		EE102A8A472224A3A01F545D /* SearchView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = E9430F90A97296611CC871BA /* SearchView.swift */; };
+		8EA80CBA9FC8503669495B15 /* AboutView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 3818195A7122C5B8C7913A58 /* AboutView.swift */; };
+		720B3F894ED0841F5BA33FEB /* SettingsView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = E77B394A9652DE24D11B825E /* SettingsView.swift */; };
+		1EDEE49BD3EB5CD5187DB212 /* LibraryStore.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 2CBB235E9F3252123010E0F5 /* LibraryStore.swift */; };
+		7FD12E7DD3D311C06A1048E1 /* LyricsStore.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 85AE00D10586C5CB11BF31A5 /* LyricsStore.swift */; };
+		ECD9D3F905AB9AF106008140 /* MetadataReader.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 6CB110911B63151449B23E42 /* MetadataReader.swift */; };
+		D0555E19CE7AAD6E22BCA28D /* PlaylistStore.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = FD9AC1AB933065B2FCC6F3AA /* PlaylistStore.swift */; };
+		A1EF9C3A265B179BCC437CEF /* SettingsStore.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = EF6269E80072A5654F7C5FF7 /* SettingsStore.swift */; };
+		091336A1C0D0896F8B4711A3 /* StatsStore.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 9E44586273D26D2E23F49882 /* StatsStore.swift */; };
+		D53CED8FCF00CD7AE766AA43 /* L10n.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 54C1AE051A60B1BD6A21A8F2 /* L10n.swift */; };
+		B19394C04AB41CE9809640F8 /* Lyrics.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 1FDE6057DC655CBD75BC3209 /* Lyrics.swift */; };
+		6194E97DEF0C169E4EECB6CB /* PlaybackStats.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = AACB2A846ABDD85BDD7F7EA5 /* PlaybackStats.swift */; };
+		5F4C3BCDF12775EDF923CDE9 /* Playlist.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = EC06A9C7D764611E659CF782 /* Playlist.swift */; };
+		7AD0000B3676938A251176EB /* Track.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 279B551106FE48B64BBBE417 /* Track.swift */; };
+		82463D378EFE230972A01FE6 /* ColorPalette.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = C34930486D965896CB366567 /* ColorPalette.swift */; };
+		5257AACD362F1D1514B91C23 /* FileNameParser.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 2D1652DB49996554AA8E753E /* FileNameParser.swift */; };
+		725706C3CD15C63812F74678 /* Formatters.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 3D75EFA4089EACB234805703 /* Formatters.swift */; };
+		8197DCBAB2AABB979E2BB4C2 /* LRCParser.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = C4F7A7DF4C323D2780AB932C /* LRCParser.swift */; };
+		D0D334F1300524080A91D024 /* TestAudioFactory.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = AD0FBE5E5FC8C7C72FD1BDFB /* TestAudioFactory.swift */; };
 		B51359279D4B7F5FED398009 /* BemoPlayWalkthroughTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BemoPlayWalkthroughTests.swift"; path = "BemoPlayWalkthroughTests.swift"; sourceTree = "<group>"; };
 		DAADB033DFF5D766A12AF43B /* BemoPlayWalkthroughTests.swift in BemoPlayUITests */ = {isa = PBXBuildFile; fileRef = B51359279D4B7F5FED398009 /* BemoPlayWalkthroughTests.swift */; };
 		684BBF9B9D9B6DB214EAC872 /* App */ = {isa = PBXGroup; children = (
@@ -215,9 +249,11 @@
 		5CCC3DBE65F65DDADA2F09B1 /* BemoPlayUITests */ = {isa = PBXGroup; children = (
 				B51359279D4B7F5FED398009 /* BemoPlayWalkthroughTests.swift */,
 			); path = "BemoPlayUITests"; sourceTree = "<group>"; };
+		44B89C687366D89E3AAE5AD1 /* check_project.py */ = {isa = PBXFileReference; lastKnownFileType = text; name = "check_project.py"; path = "check_project.py"; sourceTree = "<group>"; };
 		1BEA7F622BED2D7DCB9E41F1 /* gen_xcodeproj.py */ = {isa = PBXFileReference; lastKnownFileType = text; name = "gen_xcodeproj.py"; path = "gen_xcodeproj.py"; sourceTree = "<group>"; };
 		3F2E398B0F0FF3921550E9E2 /* pick_simulator.py */ = {isa = PBXFileReference; lastKnownFileType = text; name = "pick_simulator.py"; path = "pick_simulator.py"; sourceTree = "<group>"; };
 		8A2D143FF87BB8FA978B9C94 /* Tools */ = {isa = PBXGroup; children = (
+				44B89C687366D89E3AAE5AD1 /* check_project.py */,
 				1BEA7F622BED2D7DCB9E41F1 /* gen_xcodeproj.py */,
 				3F2E398B0F0FF3921550E9E2 /* pick_simulator.py */,
 			); path = "Tools"; sourceTree = "<group>"; };
@@ -282,6 +318,40 @@
 		F2359DAF975076C7025C96B8 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
 				4BB1CCA8183EFA781F50F6A4 /* LRCParserTests.swift in BemoPlayTests */,
 				28E125791DB6440DAC51B013 /* PlaybackQueueTests.swift in BemoPlayTests */,
+				1D1D69E21D5623EAFAB8FBAA /* AppModel.swift in BemoPlayTests */,
+				883E8181B1AEB46C58132D2A /* RootView.swift in BemoPlayTests */,
+				27DF30F88727328C5FF056A8 /* UITestSupport.swift in BemoPlayTests */,
+				54553931FFD7F383B107026A /* NowPlayingCenter.swift in BemoPlayTests */,
+				4AC32BDA42E3732626DAB083 /* PlaybackEngine.swift in BemoPlayTests */,
+				41BA821FA2A6941B44C82D58 /* PlaybackQueue.swift in BemoPlayTests */,
+				D3493C00965B3CDE3B645AEB /* BemoBackground.swift in BemoPlayTests */,
+				336D662C6C5CC2872451BD10 /* BemoComponents.swift in BemoPlayTests */,
+				3E44377310EC5DB16C85BDDA /* BemoTheme.swift in BemoPlayTests */,
+				C831F2B1F0BB61D9DE6561A8 /* SongRow.swift in BemoPlayTests */,
+				FA6E8E8C457706F99C402572 /* HomeView.swift in BemoPlayTests */,
+				5EF711E967D35D13623D9B01 /* DetailViews.swift in BemoPlayTests */,
+				48A4D822A37BC0A361AF4472 /* LibraryView.swift in BemoPlayTests */,
+				8187D25698F01C05C9590AC8 /* LyricsView.swift in BemoPlayTests */,
+				756D85871B1F43767AC52410 /* PlayerView.swift in BemoPlayTests */,
+				EE102A8A472224A3A01F545D /* SearchView.swift in BemoPlayTests */,
+				8EA80CBA9FC8503669495B15 /* AboutView.swift in BemoPlayTests */,
+				720B3F894ED0841F5BA33FEB /* SettingsView.swift in BemoPlayTests */,
+				1EDEE49BD3EB5CD5187DB212 /* LibraryStore.swift in BemoPlayTests */,
+				7FD12E7DD3D311C06A1048E1 /* LyricsStore.swift in BemoPlayTests */,
+				ECD9D3F905AB9AF106008140 /* MetadataReader.swift in BemoPlayTests */,
+				D0555E19CE7AAD6E22BCA28D /* PlaylistStore.swift in BemoPlayTests */,
+				A1EF9C3A265B179BCC437CEF /* SettingsStore.swift in BemoPlayTests */,
+				091336A1C0D0896F8B4711A3 /* StatsStore.swift in BemoPlayTests */,
+				D53CED8FCF00CD7AE766AA43 /* L10n.swift in BemoPlayTests */,
+				B19394C04AB41CE9809640F8 /* Lyrics.swift in BemoPlayTests */,
+				6194E97DEF0C169E4EECB6CB /* PlaybackStats.swift in BemoPlayTests */,
+				5F4C3BCDF12775EDF923CDE9 /* Playlist.swift in BemoPlayTests */,
+				7AD0000B3676938A251176EB /* Track.swift in BemoPlayTests */,
+				82463D378EFE230972A01FE6 /* ColorPalette.swift in BemoPlayTests */,
+				5257AACD362F1D1514B91C23 /* FileNameParser.swift in BemoPlayTests */,
+				725706C3CD15C63812F74678 /* Formatters.swift in BemoPlayTests */,
+				8197DCBAB2AABB979E2BB4C2 /* LRCParser.swift in BemoPlayTests */,
+				D0D334F1300524080A91D024 /* TestAudioFactory.swift in BemoPlayTests */,
 			); runOnlyForDeploymentPostprocessing = 0; };
 		55700E9661DF67B722E796C4 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
 			); runOnlyForDeploymentPostprocessing = 0; };

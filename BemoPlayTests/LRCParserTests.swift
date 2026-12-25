@@ -1,6 +1,5 @@
 import XCTest
 import UIKit
-@testable import BemoPlay
 
 final class LRCParserTests: XCTestCase {
     func testParsesTimestamps() {
