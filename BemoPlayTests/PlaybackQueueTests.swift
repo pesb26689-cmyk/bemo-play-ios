@@ -61,7 +61,6 @@ final class PlaybackQueueTests: XCTestCase {
     }
 }
 
-@MainActor
 final class LibraryStoreTests: XCTestCase {
     private var root: URL!
     private var support: URL!
@@ -78,6 +77,7 @@ final class LibraryStoreTests: XCTestCase {
         try? FileManager.default.removeItem(at: root.deletingLastPathComponent())
     }
 
+    @MainActor
     func testScanReadsRealFilesAndFallsBackToFileNames() async throws {
         try TestAudioFactory.write(.init(fileName: "Nour - Morning Light.wav", seconds: 2, frequency: 440), to: root)
         try TestAudioFactory.write(.init(fileName: "Kareem - Night Drive.wav", seconds: 1, frequency: 330), to: root)
@@ -100,6 +100,7 @@ final class LibraryStoreTests: XCTestCase {
         XCTAssertEqual(library.albums.count, 2)
     }
 
+    @MainActor
     func testFavoritesAndDelete() async throws {
         try TestAudioFactory.write(.init(fileName: "Nour - Morning Light.wav", seconds: 1, frequency: 440), to: root)
         let library = LibraryStore(root: root, supportDirectory: support)
@@ -115,6 +116,7 @@ final class LibraryStoreTests: XCTestCase {
         XCTAssertFalse(FileManager.default.fileExists(atPath: library.url(for: track).path))
     }
 
+    @MainActor
     func testImportCopiesFileIntoLibrary() async throws {
         let source = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("incoming-\(UUID().uuidString).wav")
         try TestAudioFactory.write(.init(fileName: source.lastPathComponent, seconds: 1, frequency: 440), to: source.deletingLastPathComponent())
@@ -126,6 +128,7 @@ final class LibraryStoreTests: XCTestCase {
         XCTAssertTrue(FileManager.default.fileExists(atPath: library.url(for: library.tracks[0]).path))
     }
 
+    @MainActor
     func testRejectsUnsupportedExtension() async throws {
         let source = root.appendingPathComponent("notes.txt")
         try "hello".write(to: source, atomically: true, encoding: .utf8)
@@ -135,8 +138,8 @@ final class LibraryStoreTests: XCTestCase {
     }
 }
 
-@MainActor
 final class PlaylistStoreTests: XCTestCase {
+    @MainActor
     func testCreateAddRemoveAndReload() throws {
         let file = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("playlists-\(UUID().uuidString).json")
         let store = PlaylistStore(fileURL: file)
@@ -158,8 +161,8 @@ final class PlaylistStoreTests: XCTestCase {
     }
 }
 
-@MainActor
 final class StatsStoreTests: XCTestCase {
+    @MainActor
     func testRegisterPlayAndListening() {
         let file = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("stats-\(UUID().uuidString).json")
         let store = StatsStore(fileURL: file)
@@ -178,8 +181,8 @@ final class StatsStoreTests: XCTestCase {
     }
 }
 
-@MainActor
 final class SettingsStoreTests: XCTestCase {
+    @MainActor
     func testDefaultsAndPersistence() throws {
         let suite = "bemo.settings.test.\(UUID().uuidString)"
         guard let defaults = UserDefaults(suiteName: suite) else { return XCTFail("no suite") }
@@ -205,6 +208,7 @@ final class SettingsStoreTests: XCTestCase {
         XCTAssertEqual(reloaded.equalizerGains, EqualizerPreset.bass.gains)
     }
 
+    @MainActor
     func testRejectsUnsupportedLanguage() {
         let suite = "bemo.settings.test.\(UUID().uuidString)"
         guard let defaults = UserDefaults(suiteName: suite) else { return XCTFail("no suite") }
