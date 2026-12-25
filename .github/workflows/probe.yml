@@ -1,0 +1,23 @@
+name: runner probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  ubuntu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Ubuntu is alive
+        run: |
+          echo "ubuntu runner acquired"
+          uname -a
+  macos:
+    runs-on: macos-latest
+    timeout-minutes: 10
+    steps:
+      - name: macOS is alive
+        run: |
+          echo "macOS runner acquired"
+          sw_vers
+          xcodebuild -version
