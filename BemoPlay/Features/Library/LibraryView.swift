@@ -36,6 +36,13 @@ struct LibraryView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
+            // Title first: in Arabic the whole row mirrors, so the title lands on the
+            // right and the buttons on the left, exactly like the Android app.
+            Text(app.t("library.title"))
+                .font(BemoFont.title(24))
+                .foregroundStyle(BemoPalette.textPrimary)
+                .accessibilityIdentifier("library.title")
+            Spacer()
             CircleIconButton(systemImage: "arrow.down.doc", accessibility: app.t("library.import")) {
                 app.showImporter = true
             }
@@ -44,11 +51,6 @@ struct LibraryView: View {
                 app.rescan()
             }
             .accessibilityIdentifier("library.rescan")
-            Spacer()
-            Text(app.t("library.title"))
-                .font(BemoFont.title(24))
-                .foregroundStyle(BemoPalette.textPrimary)
-                .accessibilityIdentifier("library.title")
         }
     }
 
