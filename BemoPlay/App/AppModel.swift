@@ -131,11 +131,11 @@ final class AppModel: ObservableObject {
     // MARK: - Playback helpers
 
     func play(track: Track) {
-        if !player.queue.trackIDs.contains(track.id) {
-            let ids = library.tracks.map { $0.id }
-            let index = ids.firstIndex(of: track.id) ?? 0
-            player.setQueue(ids, startAt: index, autoplay: false)
-        }
+        // Playing a song from the library always queues the whole library, so next and
+        // previous have somewhere to go.
+        let ids = library.tracks.map { $0.id }
+        let index = ids.firstIndex(of: track.id) ?? 0
+        player.setQueue(ids, startAt: index, autoplay: false)
         player.play(trackID: track.id)
         showNowPlaying = true
     }

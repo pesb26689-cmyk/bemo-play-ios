@@ -238,20 +238,15 @@ final class LocalizationTests: XCTestCase {
     }
 
     private func keys(for language: String) -> Set<String> {
+        // Xcode compiles .strings into a binary plist, so read it as a property list
+        // rather than as text.
         guard let path = appBundle.path(forResource: language, ofType: "lproj"),
               let bundle = Bundle(path: path),
               let stringsPath = bundle.path(forResource: "Localizable", ofType: "strings"),
-              let contents = try? String(contentsOfFile: stringsPath, encoding: .utf8) else {
+              let table = NSDictionary(contentsOfFile: stringsPath) as? [String: String] else {
             return []
         }
-        var result: Set<String> = []
-        for line in contents.split(separator: "\n") {
-            let trimmed = line.trimmingCharacters(in: .whitespaces)
-            guard trimmed.hasPrefix("\""), let end = trimmed.dropFirst().firstIndex(of: "\"") else { continue }
-            let key = String(trimmed[trimmed.index(after: trimmed.startIndex)..<end])
-            result.insert(key)
-        }
-        return result
+        return Set(table.keys)
     }
 
     func testArabicAndEnglishCoverTheSameKeys() {

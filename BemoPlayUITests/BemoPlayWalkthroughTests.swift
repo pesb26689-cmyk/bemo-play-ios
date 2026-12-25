@@ -102,14 +102,14 @@ final class BemoPlayWalkthroughTests: XCTestCase {
 
         // Next / previous
         app.buttons["player.next"].tap()
-        Thread.sleep(forTimeInterval: 1.2)
-        let afterNext = app.staticTexts["player.title"].label
-        XCTAssertNotEqual(afterNext, "Morning Light", "next moved to another track")
+        let titleLabel = app.staticTexts["player.title"]
+        expectation(for: NSPredicate(format: "label != %@", "Morning Light"), evaluatedWith: titleLabel)
+        waitForExpectations(timeout: 8)
         attach(app, "en-08-player-next-track")
 
         app.buttons["player.previous"].tap()
-        Thread.sleep(forTimeInterval: 1.2)
-        XCTAssertEqual(app.staticTexts["player.title"].label, "Morning Light", "previous came back")
+        expectation(for: NSPredicate(format: "label == %@", "Morning Light"), evaluatedWith: titleLabel)
+        waitForExpectations(timeout: 8)
 
         // Seek with the real slider
         let slider = app.sliders["player.slider"]
@@ -195,7 +195,8 @@ final class BemoPlayWalkthroughTests: XCTestCase {
 
         app.buttons["player.lyrics"].tap()
         XCTAssertTrue(app.buttons["lyrics.close"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.staticTexts["بيمو بلاي يشغّل الأغاني"].waitForExistence(timeout: 10), "Arabic lyric line from the .lrc")
+        XCTAssertTrue(app.staticTexts["كلمات متزامنة"].waitForExistence(timeout: 10), "Arabic lyrics screen with synced .lrc lyrics")
+        XCTAssertTrue(app.staticTexts["A quiet room, a distant call"].waitForExistence(timeout: 10), "lyric line from the .lrc")
         attach(app, "ar-04-lyrics")
         app.buttons["lyrics.close"].tap()
         app.buttons["player.close"].tap()
