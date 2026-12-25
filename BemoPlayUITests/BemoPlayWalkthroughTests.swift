@@ -87,7 +87,7 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         // Library
         app.buttons["nav.library"].tap()
         XCTAssertTrue(app.staticTexts["library.title"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["song.row.Morning Light"].waitForExistence(timeout: 10), "seeded songs are listed")
+        XCTAssertTrue(app.buttons["song.row.Morning Light"].firstMatch.waitForExistence(timeout: 10), "seeded songs are listed")
         attach(app, "en-02-library-songs")
 
         app.buttons["library.tab.albums"].tap()
@@ -97,7 +97,7 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         app.buttons["library.tab.songs"].tap()
 
         // Play
-        app.buttons["song.row.Morning Light"].tap()
+        app.buttons["song.row.Morning Light"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["player.title"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.staticTexts["player.title"].label, "Morning Light")
         attach(app, "en-05-player")
@@ -188,15 +188,15 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         XCTAssertTrue(app.buttons["playlist.addSongs"].waitForExistence(timeout: 10), "playlist offers Add songs")
         app.buttons["playlist.addSongs"].tap()
         XCTAssertTrue(
-            app.buttons["playlist.addSong.Morning Light"].waitForExistence(timeout: 10),
+            app.buttons["playlist.addSong.Morning Light"].firstMatch.waitForExistence(timeout: 10),
             "the add-songs sheet lists the library"
         )
-        app.buttons["playlist.addSong.Morning Light"].tap()
+        app.buttons["playlist.addSong.Morning Light"].firstMatch.tap()
         Thread.sleep(forTimeInterval: 1.0)
         attach(app, "en-13-add-songs")
         app.buttons["playlist.addSongs.done"].tap()
         XCTAssertTrue(
-            app.buttons["song.row.Morning Light"].waitForExistence(timeout: 10),
+            app.buttons["song.row.Morning Light"].firstMatch.waitForExistence(timeout: 10),
             "the song is inside the playlist"
         )
         attach(app, "en-14-playlist-detail")
@@ -236,7 +236,7 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         XCTAssertGreaterThan(title.frame.midX, window.midX, "library title is laid out right-to-left")
         attach(app, "ar-02-library")
 
-        app.buttons["song.row.Morning Light"].tap()
+        app.buttons["song.row.Morning Light"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["player.title"].waitForExistence(timeout: 10))
         Thread.sleep(forTimeInterval: 2.0)
         attach(app, "ar-03-player")
@@ -288,4 +288,96 @@ final class BemoPlayWalkthroughTests: XCTestCase {
             _ = tapAny(app, ["Cancel"], timeout: 2)
         }
     }
+
+    // MARK: - The features the Android app has and this build must match
+
+    /// Proves, on the simulator, the four functions added for parity with Android:
+    /// saved bookmarks (save a position, then jump back to it), playback speed,
+    /// the duplicate finder and the Folders tab.
+    func testParityFeaturesJourney() {
+        let app = launchApp(language: "en")
+        XCTAssertTrue(app.buttons["nav.home"].waitForExistence(timeout: 30), "app launched")
+
+        // 1. Save a bookmark mid-track, then change the playback speed.
+        app.buttons["nav.library"].tap()
+        XCTAssertTrue(app.buttons["song.row.Kareem - Night Drive"].waitForExistence(timeout: 10))
+        app.buttons["song.row.Kareem - Night Drive"].tap()
+        XCTAssertTrue(app.staticTexts["player.title"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["player.title"].label, "Kareem - Night Drive")
+
+        let slider = app.sliders["player.slider"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 10))
+        slider.adjust(toNormalizedSliderPosition: 0.6)
+        Thread.sleep(forTimeInterval: 1.2)
+
+        XCTAssertTrue(app.buttons["player.bookmark"].waitForExistence(timeout: 5), "the player offers a bookmark button")
+        app.buttons["player.bookmark"].tap()
+        Thread.sleep(forTimeInterval: 0.8)
+
+        let speed = app.buttons["player.speed"]
+        XCTAssertTrue(speed.waitForExistence(timeout: 5), "the player offers a speed control")
+        let speedBefore = speed.label
+        XCTAssertTrue(speedBefore.contains("×"), "the speed control shows the current rate (\(speedBefore))")
+        speed.tap()
+        Thread.sleep(forTimeInterval: 0.6)
+        XCTAssertNotEqual(speed.label, speedBefore, "the speed control moved to the next rate")
+        XCTAssertTrue(speed.label.contains("×"))
+        attach(app, "en-21-bookmark-and-speed")
+        app.buttons["player.close"].tap()
+
+        // 2. Duplicate finder: the seeded Archive copy of Morning Light is found,
+        //    then removed so only one copy is left.
+        app.buttons["nav.home"].tap()
+        app.buttons["home.settings"].tap()
+        XCTAssertTrue(app.staticTexts["Settings"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["settings.duplicates"].waitForExistence(timeout: 5), "settings lists the duplicate finder")
+        app.buttons["settings.duplicates"].tap()
+        XCTAssertTrue(
+            app.staticTexts["duplicates.group.Morning Light"].waitForExistence(timeout: 10),
+            "the duplicate pair is reported"
+        )
+        attach(app, "en-22-duplicates")
+        XCTAssertTrue(tapIdentifier(app, "duplicates.delete.Morning Light"), "the group offers to delete the extra copies")
+        XCTAssertTrue(tapAny(app, ["Keep one, delete the rest"], timeout: 6), "the confirmation dialog appears")
+        let cleared = app.descendants(matching: .any).matching(identifier: "duplicates.empty").firstMatch
+        XCTAssertTrue(
+            cleared.waitForExistence(timeout: 10),
+            "no duplicates are left after deleting the extra copy"
+        )
+        attach(app, "en-23-duplicates-cleared")
+        app.buttons["duplicates.close"].tap()
+
+        // 3. The saved bookmark is listed and jumps back to that position.
+        XCTAssertTrue(app.buttons["settings.bookmarks"].waitForExistence(timeout: 10), "settings lists the bookmarks screen")
+        app.buttons["settings.bookmarks"].tap()
+        XCTAssertTrue(
+            app.staticTexts["bookmarks.group.Kareem - Night Drive"].waitForExistence(timeout: 10),
+            "the bookmark is grouped under its song"
+        )
+        attach(app, "en-24-bookmarks")
+        XCTAssertTrue(tapIdentifier(app, "bookmarks.row.Kareem - Night Drive.0"), "the bookmark row opens the player")
+        XCTAssertTrue(app.staticTexts["player.title"].waitForExistence(timeout: 15))
+        XCTAssertEqual(app.staticTexts["player.title"].label, "Kareem - Night Drive")
+        let elapsed = app.staticTexts["player.elapsed"]
+        XCTAssertTrue(elapsed.waitForExistence(timeout: 10))
+        XCTAssertNotEqual(elapsed.label, "0:00", "the player resumed at the bookmarked position")
+        attach(app, "en-25-bookmark-jump")
+        app.buttons["player.close"].tap()
+
+        // 4. Folders tab: the library by folder, and a folder's own contents.
+        app.buttons["nav.library"].tap()
+        XCTAssertTrue(app.buttons["library.tab.folders"].waitForExistence(timeout: 10), "the library has a Folders tab")
+        app.buttons["library.tab.folders"].tap()
+        XCTAssertTrue(app.buttons["folder.row.Archive"].waitForExistence(timeout: 10), "the Archive folder is listed")
+        attach(app, "en-26-folders")
+        app.buttons["folder.row.Archive"].tap()
+        XCTAssertTrue(app.staticTexts["folder.title"].waitForExistence(timeout: 10))
+        XCTAssertEqual(app.staticTexts["folder.title"].label, "Archive")
+        XCTAssertTrue(
+            app.buttons["song.row.Morning Light"].firstMatch.waitForExistence(timeout: 10),
+            "the folder lists the song inside it"
+        )
+        attach(app, "en-27-folder-detail")
+    }
+
 }

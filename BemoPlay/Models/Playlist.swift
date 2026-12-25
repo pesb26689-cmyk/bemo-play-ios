@@ -38,7 +38,7 @@ enum RepeatMode: String, Codable, CaseIterable {
 }
 
 enum LibraryTab: String, CaseIterable, Identifiable {
-    case songs, albums, artists, playlists, genres, favorites
+    case songs, albums, artists, playlists, folders, genres, favorites
     var id: String { rawValue }
 
     var titleKey: String {
@@ -47,6 +47,7 @@ enum LibraryTab: String, CaseIterable, Identifiable {
         case .albums: return "library.tab.albums"
         case .artists: return "library.tab.artists"
         case .playlists: return "library.tab.playlists"
+        case .folders: return "library.tab.folders"
         case .genres: return "library.tab.genres"
         case .favorites: return "library.tab.favorites"
         }

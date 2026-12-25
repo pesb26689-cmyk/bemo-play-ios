@@ -3,8 +3,8 @@ import Foundation
 import MediaPlayer
 
 /// The playback engine: AVAudioEngine with two player nodes so tracks can be
-/// preloaded (gapless) or overlapped (crossfade), a five band equalizer, and
-/// Now Playing / remote command integration.
+/// preloaded (gapless) or overlapped (crossfade), a ten band equalizer, a playback
+/// rate control, and Now Playing / remote command integration.
 @MainActor
 final class PlaybackEngine: ObservableObject {
     // Published state for the UI
@@ -28,9 +28,13 @@ final class PlaybackEngine: ObservableObject {
     // Audio graph
     private let engine = AVAudioEngine()
     private let subMixer = AVAudioMixerNode()
-    private let equalizer = AVAudioUnitEQ(numberOfBands: 5)
+    private let equalizer = AVAudioUnitEQ(numberOfBands: 10)
+    private let timePitch = AVAudioUnitTimePitch()
     private var players: [AVAudioPlayerNode] = [AVAudioPlayerNode(), AVAudioPlayerNode()]
     private var activeSlot = 0
+
+    /// Playback rate, 0.5× to 2×, pitch preserved.
+    @Published private(set) var rate: Float = 1.0
 
     // Per-slot playback bookkeeping
     private struct Slot {
@@ -66,14 +70,18 @@ final class PlaybackEngine: ObservableObject {
     private func configureGraph() {
         engine.attach(subMixer)
         engine.attach(equalizer)
+        engine.attach(timePitch)
         for player in players { engine.attach(player) }
         let standard = AVAudioFormat(standardFormatWithSampleRate: 44_100, channels: 2)
         for index in 0..<players.count {
             engine.connect(players[index], to: subMixer, format: standard)
         }
         engine.connect(subMixer, to: equalizer, format: standard)
-        engine.connect(equalizer, to: engine.mainMixerNode, format: standard)
+        engine.connect(equalizer, to: timePitch, format: standard)
+        engine.connect(timePitch, to: engine.mainMixerNode, format: standard)
         equalizer.bypass = true
+        timePitch.pitch = 0
+        timePitch.rate = 1
         engine.prepare()
     }
 
@@ -482,13 +490,22 @@ final class PlaybackEngine: ObservableObject {
 
     func applyEqualizer(enabled: Bool, gains: [Double]) {
         equalizer.bypass = !enabled
-        for (index, band) in equalizer.bands.enumerated() where index < 5 {
+        let frequencies = SettingsStore.equalizerFrequencies
+        for (index, band) in equalizer.bands.enumerated() where index < frequencies.count {
             band.filterType = .parametric
-            band.frequency = SettingsStore.equalizerFrequencies[index]
+            band.frequency = frequencies[index]
             band.bandwidth = 1.0
             band.gain = Float(index < gains.count ? gains[index] : 0)
             band.bypass = false
         }
+    }
+
+    /// Sets the playback rate. Pitch stays at its natural value, so speech and music
+    /// keep their tone.
+    func setRate(_ newRate: Float) {
+        let clamped = min(max(newRate, 0.5), 2.0)
+        rate = clamped
+        timePitch.rate = clamped
     }
 
     // MARK: - Now Playing

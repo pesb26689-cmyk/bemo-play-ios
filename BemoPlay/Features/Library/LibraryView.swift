@@ -147,6 +147,8 @@ struct LibraryView: View {
             }
         case .playlists:
             playlistsTab
+        case .folders:
+            FolderListView()
         case .genres:
             VStack(spacing: 8) {
                 ForEach(app.library.genres) { genre in

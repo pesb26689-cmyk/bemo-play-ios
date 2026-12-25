@@ -191,10 +191,10 @@ struct EqualizerView: View {
                     .scrollIndicators(.hidden)
 
                     VStack(spacing: 14) {
-                        ForEach(0..<5, id: \.self) { index in
+                        ForEach(Array(SettingsStore.equalizerFrequencies.enumerated()), id: \.offset) { index, frequency in
                             VStack(alignment: .leading, spacing: 4) {
                                 HStack {
-                                    Text(app.t("eq.band.\([60, 230, 910, 3600, 14000][index])"))
+                                    Text(bandLabel(frequency))
                                         .font(BemoFont.caption(11))
                                         .foregroundStyle(BemoPalette.textSecondary)
                                     Spacer()
@@ -204,6 +204,7 @@ struct EqualizerView: View {
                                 }
                                 Slider(value: gainBinding(index), in: -12...12, step: 0.5)
                                     .tint(BemoPalette.neonViolet)
+                                    .accessibilityIdentifier("eq.band.\(index)")
                             }
                         }
                     }
@@ -222,6 +223,13 @@ struct EqualizerView: View {
         .captureForUITest("11-equalizer")
     }
 
+    private func bandLabel(_ frequency: Float) -> String {
+        if frequency >= 1000 {
+            return String(format: "%.0f kHz", frequency / 1000)
+        }
+        return String(format: "%.0f Hz", frequency)
+    }
+
     private func gain(_ index: Int) -> Double {
         app.settings.equalizerGains.indices.contains(index) ? app.settings.equalizerGains[index] : 0
     }
@@ -230,8 +238,8 @@ struct EqualizerView: View {
         Binding(
             get: { gain(index) },
             set: { newValue in
-                var gains = app.settings.equalizerGains
-                while gains.count < 5 { gains.append(0) }
+                var gains = SettingsStore.normalizedGains(app.settings.equalizerGains)
+                while gains.count <= index { gains.append(0) }
                 gains[index] = newValue
                 app.settings.equalizerGains = gains
                 app.settings.equalizerPreset = "custom"

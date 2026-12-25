@@ -3,7 +3,7 @@ import Foundation
 /// User settings, persisted in UserDefaults. Everything here is local.
 @MainActor
 final class SettingsStore: ObservableObject {
-    static let equalizerFrequencies: [Float] = [60, 230, 910, 3600, 14000]
+    static let equalizerFrequencies: [Float] = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]
 
     @Published var language: String {
         didSet { defaults.set(language, forKey: Keys.language) }
@@ -26,6 +26,9 @@ final class SettingsStore: ObservableObject {
     @Published var sortOrder: LibrarySort {
         didSet { defaults.set(sortOrder.rawValue, forKey: Keys.sort) }
     }
+    @Published var playbackSpeed: Double {
+        didSet { defaults.set(playbackSpeed, forKey: Keys.playbackSpeed) }
+    }
 
     private let defaults: UserDefaults
 
@@ -37,6 +40,7 @@ final class SettingsStore: ObservableObject {
         static let equalizerPreset = "bemo.eq.preset"
         static let equalizerGains = "bemo.eq.gains"
         static let sort = "bemo.library.sort"
+        static let playbackSpeed = "bemo.player.speed"
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -47,9 +51,28 @@ final class SettingsStore: ObservableObject {
         self.gaplessEnabled = defaults.object(forKey: Keys.gapless) as? Bool ?? true
         self.equalizerEnabled = defaults.object(forKey: Keys.equalizerEnabled) as? Bool ?? false
         self.equalizerPreset = defaults.string(forKey: Keys.equalizerPreset) ?? "flat"
-        self.equalizerGains = defaults.object(forKey: Keys.equalizerGains) as? [Double]
-            ?? EqualizerPreset.flat.gains
+        self.equalizerGains = SettingsStore.normalizedGains(
+            defaults.object(forKey: Keys.equalizerGains) as? [Double] ?? EqualizerPreset.flat.gains
+        )
         self.sortOrder = LibrarySort(rawValue: defaults.string(forKey: Keys.sort) ?? "") ?? .title
+        let storedSpeed = defaults.object(forKey: Keys.playbackSpeed) as? Double ?? 1.0
+        self.playbackSpeed = min(max(storedSpeed, SettingsStore.minSpeed), SettingsStore.maxSpeed)
+    }
+
+    static let minSpeed: Double = 0.5
+    static let maxSpeed: Double = 2.0
+
+    /// Keeps stored gains aligned with the ten bands, so an older five band
+    /// setting still loads instead of crashing on an index.
+    static func normalizedGains(_ gains: [Double]) -> [Double] {
+        let count = equalizerFrequencies.count
+        if gains.count == count { return gains }
+        if gains.count > count { return Array(gains.prefix(count)) }
+        return gains + Array(repeating: 0, count: count - gains.count)
+    }
+
+    func setSpeed(_ value: Double) {
+        playbackSpeed = min(max(value, SettingsStore.minSpeed), SettingsStore.maxSpeed)
     }
 
     var isRightToLeft: Bool { language == "ar" }
@@ -71,16 +94,16 @@ enum EqualizerPreset: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var titleKey: String { "eq.preset.\(rawValue)" }
 
-    /// Gains in dB for 60 Hz, 230 Hz, 910 Hz, 3.6 kHz and 14 kHz.
+    /// Gains in dB for 31 Hz, 62 Hz, 125 Hz, 250 Hz, 500 Hz, 1 kHz, 2 kHz, 4 kHz, 8 kHz and 16 kHz.
     var gains: [Double] {
         switch self {
-        case .flat: return [0, 0, 0, 0, 0]
-        case .rock: return [5, 2.5, -1, 2, 5]
-        case .pop: return [-1, 2, 4, 2, -1]
-        case .jazz: return [3, 1.5, 1, 2, 3]
-        case .classical: return [4, 2, 0, 2, 4]
-        case .bass: return [8, 5, 0, -1, 0]
-        case .vocal: return [-2, 0, 4, 5, 2]
+        case .flat: return [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        case .rock: return [5, 4, 3, 1.5, -1, -0.5, 1.5, 3, 4, 4.5]
+        case .pop: return [-1, 0, 1.5, 3, 4, 3, 1.5, 0, -1, -1.5]
+        case .jazz: return [3.5, 3, 2, 1, 1.5, 2, 2.5, 3, 3, 3]
+        case .classical: return [4, 3.5, 3, 2, 0, 0, 1, 2, 3, 3.5]
+        case .bass: return [9, 8, 7, 5, 2, 0, -1, -2, -2, -1]
+        case .vocal: return [-3, -2, 0, 2, 4, 5, 4, 2, 0, -1]
         }
     }
 }

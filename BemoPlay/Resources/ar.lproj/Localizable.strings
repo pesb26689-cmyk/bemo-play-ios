@@ -208,3 +208,22 @@
 "error.restore_failed" = "تعذر قراءة النسخة الاحتياطية";
 
 "misc.developer_line" = "بيمو بلاي · بلال محمد";
+
+/* المجلدات والعلامات والمكرر وسرعة التشغيل */
+"library.tab.folders" = "المجلدات";
+"folders.empty.title" = "مفيش مجلدات لسه";
+"folders.empty.body" = "المجلدات هتظهر هنا لما الموسيقى تبقى في المكتبة.";
+"bookmarks.title" = "العلامات";
+"bookmarks.empty.title" = "مفيش علامات لسه";
+"bookmarks.empty.body" = "شغّل أغنية واضغط زرار العلامة عشان تحفظ اللحظة دي.";
+"bookmarks.saved" = "تم حفظ العلامة";
+"bookmarks.need_track" = "شغّل أغنية الأول وبعدين احفظ علامة";
+"bookmarks.missing_track" = "الأغنية مش موجودة";
+"duplicates.title" = "المكرر";
+"duplicates.body" = "نفس الأغنية موجودة أكتر من مرة. الاحتفاظ بنسخة واحدة بيوفر مساحة.";
+"duplicates.empty.title" = "مفيش مكرر";
+"duplicates.empty.body" = "كل أغنية في المكتبة موجودة مرة واحدة.";
+"duplicates.keep" = "احتفظ بواحد واحذف الباقي";
+"duplicates.confirm" = "تحذف النسخ التانية؟";
+"duplicates.deleted" = "تم حذف %d نسخة مكررة";
+"player.speed" = "السرعة";

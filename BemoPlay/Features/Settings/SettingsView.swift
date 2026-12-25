@@ -70,6 +70,14 @@ struct SettingsView: View {
             EqualizerView()
                 .environmentObject(app)
         }
+        .sheet(isPresented: $app.showBookmarks) {
+            BookmarksView()
+                .environmentObject(app)
+        }
+        .sheet(isPresented: $app.showDuplicates) {
+            DuplicatesView()
+                .environmentObject(app)
+        }
     }
 
     private var header: some View {
@@ -217,6 +225,16 @@ struct SettingsView: View {
                     }
                     .buttonStyle(.plain)
                 }
+                actionRow(
+                    title: app.t("bookmarks.title"),
+                    systemImage: "bookmark",
+                    identifier: "settings.bookmarks"
+                ) { app.showBookmarks = true }
+                actionRow(
+                    title: app.t("duplicates.title"),
+                    systemImage: "square.on.square",
+                    identifier: "settings.duplicates"
+                ) { app.showDuplicates = true }
             }
         }
     }
@@ -294,6 +312,38 @@ struct SettingsView: View {
         }
         .buttonStyle(.plain)
         .accessibilityIdentifier("settings.about")
+    }
+
+    private func actionRow(
+        title: String,
+        systemImage: String,
+        identifier: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 10) {
+                Image(systemName: systemImage)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(BemoPalette.accentSoft)
+                    .frame(width: 30, height: 30)
+                    .background(Circle().fill(BemoPalette.cardElevated))
+                Text(title)
+                    .font(BemoFont.label(13))
+                    .foregroundStyle(BemoPalette.textPrimary)
+                Spacer()
+                Image(systemName: "chevron.forward")
+                    .font(.system(size: 11, weight: .bold))
+                    .foregroundStyle(BemoPalette.textTertiary)
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 8)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(BemoPalette.cardElevated.opacity(0.8))
+            )
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(identifier)
     }
 
     private func row(title: String, value: String) -> some View {

@@ -56,6 +56,17 @@ enum TestAudioFactory {
             .init(fileName: "Kareem - Silver Line.wav", seconds: 20, frequency: 392)
         ]
         for spec in specs { try write(spec, to: directory) }
+        // Nested folders so the Folders tab has something to browse, plus a second
+        // copy of Morning Light in another folder so the duplicate finder has a real
+        // match to report.
+        try write(
+            .init(fileName: "Nour - Morning Light.wav", seconds: 26, frequency: 440),
+            to: directory.appendingPathComponent("Archive", isDirectory: true)
+        )
+        try write(
+            .init(fileName: "Kareem - Live Intro.wav", seconds: 12, frequency: 261.63),
+            to: directory.appendingPathComponent("Live Set", isDirectory: true)
+        )
         // A real .lrc sidecar so the lyrics screen is exercised with synced lyrics.
         let lrc = """
         [ti:Morning Light]

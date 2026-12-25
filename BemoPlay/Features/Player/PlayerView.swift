@@ -38,6 +38,10 @@ struct PlayerView: View {
             SleepTimerView()
                 .environmentObject(app)
         }
+        .sheet(isPresented: $app.showBookmarks) {
+            BookmarksView()
+                .environmentObject(app)
+        }
         .captureForUITest("02-player")
         .onAppear { updateGlow() }
         .onChange(of: player.currentTrack?.id) { _ in updateGlow() }
@@ -97,6 +101,9 @@ struct PlayerView: View {
                 Button {
                     app.showLyrics = true
                 } label: { Label(app.t("lyrics.title"), systemImage: "quote.bubble") }
+                Button {
+                    app.showBookmarks = true
+                } label: { Label(app.t("bookmarks.title"), systemImage: "bookmark") }
             } label: {
                 Image(systemName: "ellipsis.circle")
                     .font(.system(size: 17, weight: .semibold))
@@ -238,7 +245,7 @@ struct PlayerView: View {
     }
 
     private var secondaryControls: some View {
-        HStack(spacing: 10) {
+        HStack(spacing: 8) {
             Button {
                 player.setShuffled(!player.queue.shuffled)
             } label: {
@@ -272,6 +279,24 @@ struct PlayerView: View {
             .accessibilityIdentifier("player.repeat")
 
             Button {
+                if app.saveBookmarkNow() == nil {
+                    app.showToast(app.t("bookmarks.need_track"))
+                }
+            } label: {
+                Image(systemName: "bookmark")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(BemoPalette.textPrimary)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 44)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .fill(BemoPalette.cardElevated)
+                    )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("player.bookmark")
+
+            Button {
                 if let track = player.currentTrack { app.toggleFavorite(track) }
             } label: {
                 Image(systemName: isFavorite ? "heart.fill" : "heart")
@@ -286,7 +311,37 @@ struct PlayerView: View {
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("player.favorite")
+
+            Button {
+                app.settings.setSpeed(nextSpeed)
+                app.showToast("\(app.t("player.speed")) · \(speedLabel(app.settings.playbackSpeed))")
+            } label: {
+                Text(speedLabel(app.settings.playbackSpeed))
+                    .font(BemoFont.mono(13))
+                    .foregroundStyle(app.settings.playbackSpeed == 1 ? BemoPalette.textPrimary : BemoPalette.accentSoft)
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 44)
+                    .background(
+                        RoundedRectangle(cornerRadius: 16, style: .continuous)
+                            .fill(BemoPalette.cardElevated)
+                    )
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("player.speed")
         }
+    }
+
+    private static let speedSteps: [Double] = [1.0, 1.25, 1.5, 2.0, 0.75, 0.5]
+
+    private var nextSpeed: Double {
+        let current = app.settings.playbackSpeed
+        let index = Self.speedSteps.firstIndex { abs($0 - current) < 0.001 } ?? 0
+        return Self.speedSteps[(index + 1) % Self.speedSteps.count]
+    }
+
+    private func speedLabel(_ value: Double) -> String {
+        let text = value == value.rounded() ? String(format: "%.0f", value) : String(format: "%g", value)
+        return "\(text)×"
     }
 
     private var isFavorite: Bool {

@@ -11,6 +11,7 @@ final class AppModel: ObservableObject {
     let playlists: PlaylistStore
     let stats: StatsStore
     let lyrics: LyricsStore
+    let bookmarks: BookmarksStore
     let player: PlaybackEngine
 
     @Published var tab: AppTab = .home
@@ -22,6 +23,8 @@ final class AppModel: ObservableObject {
     @Published var showEqualizer = false
     @Published var showSleepTimer = false
     @Published var showStats = false
+    @Published var showBookmarks = false
+    @Published var showDuplicates = false
     @Published var toast: String?
     @Published var isImporting = false
 
@@ -35,6 +38,7 @@ final class AppModel: ObservableObject {
         self.playlists = PlaylistStore()
         self.stats = StatsStore()
         self.lyrics = LyricsStore()
+        self.bookmarks = BookmarksStore()
         self.player = PlaybackEngine()
 
         player.library = library
@@ -53,10 +57,15 @@ final class AppModel: ObservableObject {
         forward(playlists)
         forward(stats)
         forward(lyrics)
+        forward(bookmarks)
 
         applyEqualizerSettings()
         settings.$equalizerEnabled.sink { [weak self] _ in self?.applyEqualizerSettings() }.store(in: &cancellables)
         settings.$equalizerGains.sink { [weak self] _ in self?.applyEqualizerSettings() }.store(in: &cancellables)
+        settings.$playbackSpeed.sink { [weak self] speed in
+            self?.player.setRate(Float(speed))
+        }.store(in: &cancellables)
+        player.setRate(Float(settings.playbackSpeed))
     }
 
     private func forward<T: ObservableObject>(_ object: T) {
@@ -165,6 +174,34 @@ final class AppModel: ObservableObject {
         library.toggleFavorite(track)
     }
 
+    // MARK: - Bookmarks
+
+    /// Saves the position that is playing right now, labelled with its time.
+    @discardableResult
+    func saveBookmarkNow() -> AudioBookmark? {
+        guard let track = player.currentTrack else { return nil }
+        let position = player.currentTime
+        guard position > 0 else { return nil }
+        let bookmark = bookmarks.add(
+            trackID: track.id,
+            label: Formatters.time(position),
+            position: position
+        )
+        showToast("\(t("bookmarks.saved")) · \(bookmark.label)")
+        return bookmark
+    }
+
+    func playBookmark(_ bookmark: AudioBookmark) {
+        if player.currentTrack?.id == bookmark.trackID {
+            player.seek(to: bookmark.position)
+            if !player.isPlaying { player.resume() }
+        } else {
+            player.play(trackID: bookmark.trackID)
+            player.seek(to: bookmark.position)
+        }
+        showNowPlaying = true
+    }
+
     // MARK: - Backup
 
     struct BackupBundle: Codable {
@@ -180,6 +217,9 @@ final class AppModel: ObservableObject {
         var playlists: [Playlist]
         var stats: PlaybackStats
         var lyrics: [String: String]
+        // Added after the first release: optional so older backups still restore.
+        var bookmarks: [AudioBookmark]?
+        var playbackSpeed: Double?
     }
 
     func makeBackup() -> Data? {
@@ -199,7 +239,9 @@ final class AppModel: ObservableObject {
             favorites: Array(library.favorites),
             playlists: playlists.playlists,
             stats: stats.stats,
-            lyrics: lyricsText
+            lyrics: lyricsText,
+            bookmarks: bookmarks.bookmarks,
+            playbackSpeed: settings.playbackSpeed
         )
         return try? JSONEncoder.bemo.encode(bundle)
     }
@@ -215,6 +257,8 @@ final class AppModel: ObservableObject {
         library.favorites = Set(bundle.favorites)
         playlists.replaceAll(bundle.playlists)
         stats.replaceAll(bundle.stats)
+        if let speed = bundle.playbackSpeed { settings.playbackSpeed = speed }
+        if let restored = bundle.bookmarks { bookmarks.replaceAll(restored) }
         for (trackID, text) in bundle.lyrics {
             if let track = library.track(id: trackID) {
                 try? lyrics.save(text: text, for: track)

@@ -208,3 +208,22 @@
 "error.restore_failed" = "The backup could not be read";
 
 "misc.developer_line" = "Bemo Play · Belal Mohamed";
+
+/* Folders, bookmarks, duplicates and playback speed */
+"library.tab.folders" = "Folders";
+"folders.empty.title" = "No folders yet";
+"folders.empty.body" = "Folders appear here once your music is in the library.";
+"bookmarks.title" = "Bookmarks";
+"bookmarks.empty.title" = "No bookmarks yet";
+"bookmarks.empty.body" = "Play a song, then tap the bookmark button to save that exact moment.";
+"bookmarks.saved" = "Bookmark saved";
+"bookmarks.need_track" = "Play a song first, then save a bookmark";
+"bookmarks.missing_track" = "Missing track";
+"duplicates.title" = "Duplicates";
+"duplicates.body" = "The same song found more than once. Keeping one copy frees up space.";
+"duplicates.empty.title" = "No duplicates";
+"duplicates.empty.body" = "Every song in the library appears once.";
+"duplicates.keep" = "Keep one, delete the rest";
+"duplicates.confirm" = "Delete the other copies?";
+"duplicates.deleted" = "%d duplicates deleted";
+"player.speed" = "Speed";
