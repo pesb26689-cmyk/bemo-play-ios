@@ -331,9 +331,17 @@ def main():
             base["SWIFT_COMPILATION_MODE"] = "wholemodule"
         return base
 
+    def quote(value):
+        text = str(value)
+        if text.startswith('"') and text.endswith('"'):
+            return text
+        if any(character in text for character in " \t/:"):
+            return '"' + text + '"'
+        return text
+
     def emit_config(target, name, settings, debug):
         key = uid("config", target, name)
-        body = "".join(f'\t\t\t\t{k} = {v};\n' for k, v in sorted(settings.items()))
+        body = "".join(f'\t\t\t\t{k} = {quote(v)};\n' for k, v in sorted(settings.items()))
         project.objects.append(
             f'\t\t{key} /* {name} */ = {{isa = XCBuildConfiguration; buildSettings = {{\n{body}\t\t\t}}; name = {name}; }};'
         )

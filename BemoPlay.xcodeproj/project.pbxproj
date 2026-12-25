@@ -216,8 +216,10 @@
 				B51359279D4B7F5FED398009 /* BemoPlayWalkthroughTests.swift */,
 			); path = "BemoPlayUITests"; sourceTree = "<group>"; };
 		1BEA7F622BED2D7DCB9E41F1 /* gen_xcodeproj.py */ = {isa = PBXFileReference; lastKnownFileType = text; name = "gen_xcodeproj.py"; path = "gen_xcodeproj.py"; sourceTree = "<group>"; };
+		3F2E398B0F0FF3921550E9E2 /* pick_simulator.py */ = {isa = PBXFileReference; lastKnownFileType = text; name = "pick_simulator.py"; path = "pick_simulator.py"; sourceTree = "<group>"; };
 		8A2D143FF87BB8FA978B9C94 /* Tools */ = {isa = PBXGroup; children = (
 				1BEA7F622BED2D7DCB9E41F1 /* gen_xcodeproj.py */,
+				3F2E398B0F0FF3921550E9E2 /* pick_simulator.py */,
 			); path = "Tools"; sourceTree = "<group>"; };
 		C863DA5204F95EC573510473 /* Products */ = {isa = PBXGroup; children = (
 				DFECC9B373E31B80C4B83041 /* BemoPlay.app */,
@@ -305,8 +307,8 @@
 				ENABLE_TESTABILITY = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = BemoPlay/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Bemo Play;
+				INFOPLIST_FILE = "BemoPlay/Resources/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Bemo Play";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
@@ -328,8 +330,8 @@
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = BemoPlay/Resources/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = Bemo Play;
+				INFOPLIST_FILE = "BemoPlay/Resources/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Bemo Play";
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
