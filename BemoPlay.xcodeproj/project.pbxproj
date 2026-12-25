@@ -51,6 +51,8 @@
 		CFF0D69019DE3CDE56281164 /* SettingsView.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = E77B394A9652DE24D11B825E /* SettingsView.swift */; };
 		007FD6B34B9685D19C15BF10 /* BookmarksStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BookmarksStore.swift"; path = "BookmarksStore.swift"; sourceTree = "<group>"; };
 		7A1A35D61FEDFD276F9DE5CA /* BookmarksStore.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = 007FD6B34B9685D19C15BF10 /* BookmarksStore.swift */; };
+		6B95B597C84DBFB373A54285 /* DailyMix.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DailyMix.swift"; path = "DailyMix.swift"; sourceTree = "<group>"; };
+		F092B9B4A40F95CD4CA438EC /* DailyMix.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = 6B95B597C84DBFB373A54285 /* DailyMix.swift */; };
 		F9C2ACF156395952708ACB4C /* DuplicateFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicateFinder.swift"; path = "DuplicateFinder.swift"; sourceTree = "<group>"; };
 		15795FF969C46DE9DB7948DB /* DuplicateFinder.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = F9C2ACF156395952708ACB4C /* DuplicateFinder.swift */; };
 		E3CF304B27CCA20E4B1A75B1 /* FolderTree.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FolderTree.swift"; path = "FolderTree.swift"; sourceTree = "<group>"; };
@@ -123,6 +125,7 @@
 		8EA80CBA9FC8503669495B15 /* AboutView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 3818195A7122C5B8C7913A58 /* AboutView.swift */; };
 		720B3F894ED0841F5BA33FEB /* SettingsView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = E77B394A9652DE24D11B825E /* SettingsView.swift */; };
 		4E5CE25BA707D89E903F55D2 /* BookmarksStore.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 007FD6B34B9685D19C15BF10 /* BookmarksStore.swift */; };
+		9CB1387B3E141141C81A184A /* DailyMix.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 6B95B597C84DBFB373A54285 /* DailyMix.swift */; };
 		E2918793536CFF9669447199 /* DuplicateFinder.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = F9C2ACF156395952708ACB4C /* DuplicateFinder.swift */; };
 		3C1F5D4DB71EDB950068FF23 /* FolderTree.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = E3CF304B27CCA20E4B1A75B1 /* FolderTree.swift */; };
 		1EDEE49BD3EB5CD5187DB212 /* LibraryStore.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 2CBB235E9F3252123010E0F5 /* LibraryStore.swift */; };
@@ -194,6 +197,7 @@
 			); path = "Features"; sourceTree = "<group>"; };
 		CF50DCCE3CB6A53992B49E54 /* Library */ = {isa = PBXGroup; children = (
 				007FD6B34B9685D19C15BF10 /* BookmarksStore.swift */,
+				6B95B597C84DBFB373A54285 /* DailyMix.swift */,
 				F9C2ACF156395952708ACB4C /* DuplicateFinder.swift */,
 				E3CF304B27CCA20E4B1A75B1 /* FolderTree.swift */,
 				2CBB235E9F3252123010E0F5 /* LibraryStore.swift */,
@@ -299,6 +303,7 @@
 				DDD49CF030BD47FF1DC14CF3 /* AboutView.swift in BemoPlay */,
 				CFF0D69019DE3CDE56281164 /* SettingsView.swift in BemoPlay */,
 				7A1A35D61FEDFD276F9DE5CA /* BookmarksStore.swift in BemoPlay */,
+				F092B9B4A40F95CD4CA438EC /* DailyMix.swift in BemoPlay */,
 				15795FF969C46DE9DB7948DB /* DuplicateFinder.swift in BemoPlay */,
 				BDAA93188520859CED44F52A /* FolderTree.swift in BemoPlay */,
 				B3280CB1FFC0EA240D3F47E3 /* LibraryStore.swift in BemoPlay */,
@@ -354,6 +359,7 @@
 				8EA80CBA9FC8503669495B15 /* AboutView.swift in BemoPlayTests */,
 				720B3F894ED0841F5BA33FEB /* SettingsView.swift in BemoPlayTests */,
 				4E5CE25BA707D89E903F55D2 /* BookmarksStore.swift in BemoPlayTests */,
+				9CB1387B3E141141C81A184A /* DailyMix.swift in BemoPlayTests */,
 				E2918793536CFF9669447199 /* DuplicateFinder.swift in BemoPlayTests */,
 				3C1F5D4DB71EDB950068FF23 /* FolderTree.swift in BemoPlayTests */,
 				1EDEE49BD3EB5CD5187DB212 /* LibraryStore.swift in BemoPlayTests */,

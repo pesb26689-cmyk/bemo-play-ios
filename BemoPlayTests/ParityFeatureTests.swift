@@ -1,5 +1,4 @@
 import XCTest
-@testable import BemoPlay
 
 /// Unit tests for the functions added to match the Android app: the duplicate
 /// finder, the folder tree, audio bookmarks and the ten band equalizer settings.
@@ -200,5 +199,66 @@ final class EqualizerSettingsTests: XCTestCase {
                 "\(preset.rawValue) must define a gain for every band"
             )
         }
+    }
+}
+
+final class DailyMixTests: XCTestCase {
+    private func track(_ title: String, artist: String, genre: String = "Pop", path: String) -> Track {
+        Track(
+            id: LibraryStore.identifier(for: path),
+            relativePath: path,
+            title: title,
+            artist: artist,
+            album: "Album",
+            albumArtist: artist,
+            genre: genre,
+            trackNumber: 1,
+            discNumber: 1,
+            year: 2024,
+            duration: 30,
+            fileFormat: "WAV",
+            sampleRate: 44_100,
+            bitrate: 0,
+            fileSize: 1_000,
+            dateAdded: Date(timeIntervalSince1970: 0),
+            hasArtwork: false,
+            lyricsSource: .none
+        )
+    }
+
+    func testMostPlayedArtistComesFirst() {
+        let kareem = track("Night Drive", artist: "Kareem", path: "kareem.wav")
+        let other = track("Morning Light", artist: "Nour", path: "nour.wav")
+        var stats = PlaybackStats()
+        for _ in 0..<5 { stats.registerPlay(trackID: kareem.id) }
+
+        let mix = DailyMix.build(library: [other, kareem], stats: stats, seed: 42)
+        XCTAssertTrue(mix.basedOnHistory)
+        XCTAssertEqual(mix.tracks.first?.id, kareem.id, "the played artist leads the mix")
+    }
+
+    func testSameSeedGivesTheSameOrder() {
+        let library = (0..<12).map { track("Song \($0)", artist: "A\($0 % 3)", path: "f\($0).wav") }
+        let first = DailyMix.build(library: library, stats: PlaybackStats(), seed: 7)
+        let second = DailyMix.build(library: library, stats: PlaybackStats(), seed: 7)
+        XCTAssertEqual(first.tracks.map(\.id), second.tracks.map(\.id))
+        XCTAssertFalse(first.basedOnHistory)
+    }
+
+    func testLimitAndEmptyLibrary() {
+        let library = (0..<40).map { track("Song \($0)", artist: "A", path: "g\($0).wav") }
+        let mix = DailyMix.build(library: library, stats: PlaybackStats(), limit: 10, seed: 1)
+        XCTAssertEqual(mix.tracks.count, 10)
+        XCTAssertTrue(DailyMix.build(library: [], stats: PlaybackStats(), seed: 1).tracks.isEmpty)
+    }
+
+    func testDaySeedChangesPerDay() {
+        let calendar = Calendar(identifier: .gregorian)
+        let monday = Date(timeIntervalSince1970: 1_766_000_000)
+        let tuesday = monday.addingTimeInterval(86_400)
+        XCTAssertNotEqual(
+            DailyMix.daySeed(for: monday, calendar: calendar),
+            DailyMix.daySeed(for: tuesday, calendar: calendar)
+        )
     }
 }

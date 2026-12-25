@@ -88,7 +88,7 @@ struct HomeView: View {
                 }
                 Spacer()
                 Button {
-                    app.shuffleAll()
+                    app.playDailyMix()
                 } label: {
                     Image(systemName: "shuffle")
                         .font(.system(size: 18, weight: .bold))
@@ -232,7 +232,7 @@ struct HomeView: View {
 
     private var dailyMixBanner: some View {
         Button {
-            app.shuffleAll()
+            app.playDailyMix()
         } label: {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {

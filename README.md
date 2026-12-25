@@ -15,20 +15,26 @@ no server, and no network code at all.
 | Area | Implemented |
 | --- | --- |
 | Library | Import from the Files app, AirDrop / "Open in", whole folders; recursive scan of the app's music folder; MP3, M4A, M4B, AAC, FLAC, WAV, AIFF, CAF; tags read from the file, file-name fallback (`Artist - Title`, `01 - Title`); embedded artwork extracted to a cache |
-| Library views | Songs, albums, artists, genres, playlists, favourites, sort by title/artist/album/date/duration, search |
-| Playback | AVAudioEngine with two player nodes, gapless preload of the next track, configurable crossfade (0–12 s), seek, queue with play-next/append, shuffle, repeat off/all/one, background audio, lock screen + Control Center, headphone-unplug pause, interruption handling, sleep timer (minutes or end of track) |
-| Equalizer | Five bands (60 Hz, 230 Hz, 910 Hz, 3.6 kHz, 14 kHz), presets, ±12 dB |
+| Library views | Songs, albums, artists, genres, playlists, folders, favourites, sort by title/artist/album/date/duration, search, duplicate finder |
+| Playback | AVAudioEngine with two player nodes, gapless preload of the next track, configurable crossfade (0–12 s), seek, queue with play-next/append, shuffle, repeat off/all/one, playback speed 0.5×–2× with the pitch kept, background audio, lock screen + Control Center, headphone-unplug pause, interruption handling, sleep timer (minutes or end of track) |
+| Equalizer | Ten bands (31 Hz to 16 kHz, the same layout as the Android app), presets, ±12 dB |
 | Lyrics | Embedded lyrics, `.lrc` sidecar next to the file, in-app editor that saves an `.lrc`; synced highlighting with auto-scroll |
 | Identity | Dark obsidian + neon spectrum, glass cards, artwork-driven player glow, Arabic RTL and English with an in-app language switch, Bemo Play icon |
-| Data | Favourites, playlists, listening statistics, recently played, settings, JSON backup export/import |
+| Data | Favourites, playlists, listening statistics, recently played, saved positions (bookmarks), settings, JSON backup export/import |
 
 ### Deliberately not in this build
 
 These are in the Android app but not here yet, and the app does not pretend otherwise:
 
 - Self-hosted streaming (Navidrome/Subsonic, Jellyfin) and their offline downloads
-- OGG/Vorbis playback (AVFoundation cannot decode it), metadata editing, MusicBrainz/ListenBrainz scrobbling
-- Home-screen widgets, CarPlay, iCloud sync, iPad-specific layout
+- OGG/Vorbis playback (AVFoundation cannot decode it), tag editing, custom artist
+  images, `folder.jpg` covers, online lyrics search (LRCLIB), MusicBrainz and
+  ListenBrainz
+- Multi-select and batch editing, recap share cards, the DJ deck, M3U playlists
+- Home-screen widgets, CarPlay, iCloud sync, iPad-specific layout, palette styles
+
+`docs/parity-with-android.md` lists every Android function with its status here and
+the evidence for it.
 
 ## Build
 

@@ -170,6 +170,23 @@ final class AppModel: ObservableObject {
         showNowPlaying = true
     }
 
+    // MARK: - Daily mix
+
+    func dailyMix() -> DailyMix.Result {
+        DailyMix.build(
+            library: library.tracks,
+            stats: stats.stats,
+            seed: DailyMix.daySeed()
+        )
+    }
+
+    /// Plays the Daily Mix: the queue the Android app builds from listening history.
+    func playDailyMix() {
+        let mix = dailyMix()
+        guard !mix.tracks.isEmpty else { return }
+        play(tracks: mix.tracks, startAt: 0)
+    }
+
     func toggleFavorite(_ track: Track) {
         library.toggleFavorite(track)
     }
