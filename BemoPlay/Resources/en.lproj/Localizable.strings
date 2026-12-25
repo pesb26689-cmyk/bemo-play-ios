@@ -1,0 +1,208 @@
+/* Bemo Play - English */
+
+"app.name" = "Bemo Play";
+
+"nav.home" = "Home";
+"nav.search" = "Search";
+"nav.library" = "Library";
+
+"home.greeting.title" = "Bemo Play";
+"home.greeting.subtitle" = "Hello, welcome!";
+"home.mix.title" = "Your Mix";
+"home.mix.subtitle" = "Today's Mix for you";
+"home.filter.all" = "All";
+"home.filter.playlists" = "Playlists";
+"home.filter.albums" = "Albums";
+"home.filter.artists" = "Artists";
+"home.daily_mix.title" = "DAILY MIX";
+"home.daily_mix.subtitle" = "Based on History";
+"home.recently_played" = "Recently played";
+"home.newest" = "Newest additions";
+"home.favorites" = "Favourites";
+"home.discover.title" = "Discover your music";
+"home.discover.body" = "Your favourite songs, your mixes and your playlists will appear here.";
+"home.discover.browse" = "Browse music";
+"home.discover.import" = "Import tracks";
+
+"library.title" = "Library";
+"library.tab.songs" = "Songs";
+"library.tab.albums" = "Albums";
+"library.tab.artists" = "Artists";
+"library.tab.playlists" = "Playlists";
+"library.tab.genres" = "Genres";
+"library.tab.favorites" = "Favourites";
+"library.shuffle" = "Shuffle play";
+"library.sort" = "Sort";
+"library.import" = "Import";
+"library.rescan" = "Rescan library";
+"library.scanning" = "Scanning your library…";
+"library.empty.title" = "No songs yet";
+"library.empty.body" = "Import audio files from the Files app or share them to Bemo Play to get started.";
+"library.empty.favorites" = "Nothing here yet";
+"library.empty.favorites.body" = "Tap the heart on any song to keep it here.";
+"library.empty.playlists" = "No playlists yet";
+"library.empty.playlists.body" = "Create a playlist and add the songs you want to keep together.";
+
+"search.title" = "Search";
+"search.placeholder" = "Search songs, albums, artists";
+"search.empty" = "No results";
+"search.empty.body" = "Try a different word.";
+"search.songs" = "Songs";
+"search.albums" = "Albums";
+"search.artists" = "Artists";
+
+"player.now_playing" = "Now Playing";
+"player.lyrics" = "Lyrics";
+"player.queue" = "Queue";
+"player.sleep_timer" = "Sleep timer";
+"player.equalizer" = "Equalizer";
+"player.shuffle" = "Shuffle";
+"player.repeat" = "Repeat";
+"player.favorite" = "Favourite";
+"player.no_track" = "Nothing playing";
+"player.no_track.body" = "Pick a song from your library to start listening.";
+
+"queue.now_playing" = "Playing now";
+"queue.next_up" = "Next up";
+"queue.clear" = "Clear queue";
+"queue.empty" = "The queue is empty";
+
+"common.play" = "Play";
+"common.pause" = "Pause";
+"common.next" = "Next";
+"common.previous" = "Previous";
+"common.cancel" = "Cancel";
+"common.done" = "Done";
+"common.save" = "Save";
+"common.delete" = "Delete";
+"common.rename" = "Rename";
+"common.close" = "Close";
+"common.add" = "Add";
+"common.ok" = "OK";
+"common.off" = "Off";
+"common.minutes" = "minutes";
+"common.seconds" = "seconds";
+"common.songs" = "songs";
+"common.song" = "song";
+"common.back" = "Back";
+"common.more" = "More";
+"common.unknown_artist" = "Unknown Artist";
+"common.unknown_album" = "Unknown Album";
+"common.unknown_genre" = "Unknown Genre";
+"common.minutes_short" = "min";
+
+"settings.title" = "Settings";
+"settings.appearance" = "Appearance";
+"settings.language" = "Language";
+"settings.language.arabic" = "العربية";
+"settings.language.english" = "English";
+"settings.playback" = "Playback";
+"settings.crossfade" = "Crossfade";
+"settings.crossfade.off" = "Off";
+"settings.gapless" = "Gapless playback";
+"settings.gapless.body" = "Preload the next track so it starts with no audible gap.";
+"settings.equalizer.enabled" = "Equalizer";
+"settings.equalizer.body" = "Shape the sound with a five band equalizer.";
+"settings.library" = "Library";
+"settings.storage" = "Storage used";
+"settings.track_count" = "Tracks";
+"settings.backup" = "Backup";
+"settings.backup.export" = "Export backup";
+"settings.backup.import" = "Restore backup";
+"settings.backup.body" = "Playlists, favourites, lyrics, statistics and settings in one JSON file.";
+"settings.about" = "About";
+"settings.about.row" = "About Bemo Play";
+"settings.version" = "Version";
+"settings.developer" = "Developer";
+
+"about.title" = "About";
+"about.tagline" = "A local-first music player";
+"about.body" = "Bemo Play plays the music on your own device. No ads, no account, no server. Import your files and everything stays on the phone.";
+"about.developed_by" = "Developed by";
+"about.developer_name" = "Belal Mohamed";
+"about.licence" = "Licence";
+"about.licence.value" = "GPL-3.0";
+"about.licence.body" = "Free software, open source. The source is published with every release.";
+"about.privacy" = "Privacy";
+"about.privacy.body" = "The app collects nothing and sends nothing. There is no network code in it.";
+"about.formats" = "Supported formats";
+"about.formats.value" = "MP3, M4A, AAC, FLAC, WAV, AIFF";
+
+"stats.title" = "Statistics";
+"stats.total_time" = "Listening time";
+"stats.plays" = "Plays";
+"stats.top_songs" = "Most played songs";
+"stats.top_artists" = "Most played artists";
+"stats.empty" = "Nothing played yet";
+"stats.empty.body" = "Your listening statistics appear here after you play something.";
+
+"playlist.new" = "New playlist";
+"playlist.name_placeholder" = "Playlist name";
+"playlist.empty" = "This playlist is empty";
+"playlist.empty.body" = "Add songs from the library menu.";
+"playlist.add_to" = "Add to playlist";
+"playlist.delete_confirm" = "Delete this playlist? The songs stay in your library.";
+"playlist.created" = "Playlist created";
+"playlist.added" = "Added to playlist";
+"playlist.already_added" = "Already in the playlist";
+"playlist.remove" = "Remove from playlist";
+
+"lyrics.title" = "Lyrics";
+"lyrics.none" = "No lyrics for this song";
+"lyrics.none.body" = "Add a .lrc file next to the audio file, or paste the words here.";
+"lyrics.add" = "Add lyrics";
+"lyrics.edit" = "Edit lyrics";
+"lyrics.synced" = "Synced lyrics";
+"lyrics.unsynced" = "Lyrics without timing";
+"lyrics.save" = "Save lyrics";
+"lyrics.saved" = "Lyrics saved";
+"lyrics.hint" = "Paste LRC lyrics with [mm:ss.xx] timestamps for synced highlighting, or plain text.";
+
+"sleep.title" = "Sleep timer";
+"sleep.off" = "Off";
+"sleep.minutes_format" = "%d minutes";
+"sleep.end_of_track" = "End of current track";
+"sleep.custom" = "Custom time";
+"sleep.set" = "Set timer";
+"sleep.active" = "Timer: %@";
+"sleep.cancelled" = "Timer cancelled";
+
+"eq.title" = "Equalizer";
+"eq.preset" = "Preset";
+"eq.preset.flat" = "Flat";
+"eq.preset.rock" = "Rock";
+"eq.preset.pop" = "Pop";
+"eq.preset.jazz" = "Jazz";
+"eq.preset.classical" = "Classical";
+"eq.preset.bass" = "Bass boost";
+"eq.preset.vocal" = "Vocal";
+"eq.band.60" = "60 Hz";
+"eq.band.230" = "230 Hz";
+"eq.band.910" = "910 Hz";
+"eq.band.3600" = "3.6 kHz";
+"eq.band.14000" = "14 kHz";
+"eq.enabled" = "Enabled";
+"eq.disabled.body" = "Turn the equalizer on to shape the sound.";
+
+"album.song_count" = "%d songs";
+"album.play_all" = "Play";
+"artist.albums" = "Albums";
+"artist.songs" = "Songs";
+
+"sort.title" = "Title";
+"sort.artist" = "Artist";
+"sort.album" = "Album";
+"sort.dateAdded" = "Date added";
+"sort.duration" = "Duration";
+
+"import.success" = "%d files added";
+"import.failed" = "%d files could not be imported";
+"import.unsupported" = "Unsupported file type";
+"import.in_progress" = "Importing…";
+
+"error.file_missing" = "The file is no longer on this device";
+"error.playback_failed" = "This file could not be played";
+"error.export_failed" = "The backup could not be written";
+"error.restore_failed" = "The backup could not be read";
+
+"misc.developer_line" = "Bemo Play · Belal Mohamed";

@@ -1,0 +1,7 @@
+build/
+DerivedData/
+TestResults/
+*.xcresult
+.DS_Store
+*.log
+xcuserdata/

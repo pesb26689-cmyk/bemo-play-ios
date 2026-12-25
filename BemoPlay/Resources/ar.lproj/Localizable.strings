@@ -1,0 +1,208 @@
+/* Bemo Play - Arabic */
+
+"app.name" = "بيمو بلاي";
+
+"nav.home" = "الرئيسية";
+"nav.search" = "بحث";
+"nav.library" = "المكتبة";
+
+"home.greeting.title" = "بيمو بلاي";
+"home.greeting.subtitle" = "مرحبًا، أهلًا بك!";
+"home.mix.title" = "مزيجك";
+"home.mix.subtitle" = "مزيج اليوم لك";
+"home.filter.all" = "الكل";
+"home.filter.playlists" = "قوائم التشغيل";
+"home.filter.albums" = "الألبومات";
+"home.filter.artists" = "الفنانون";
+"home.daily_mix.title" = "المزيج اليومي";
+"home.daily_mix.subtitle" = "بناءً على سجل الاستماع";
+"home.recently_played" = "شُغّلت مؤخرًا";
+"home.newest" = "أحدث الإضافات";
+"home.favorites" = "المفضلة";
+"home.discover.title" = "اكتشف موسيقاك";
+"home.discover.body" = "ستظهر هنا أغانيك المفضلة ومزيجاتك المخصصة وقوائم التشغيل.";
+"home.discover.browse" = "تصفح الموسيقى";
+"home.discover.import" = "استيراد المقاطع";
+
+"library.title" = "المكتبة";
+"library.tab.songs" = "الأغاني";
+"library.tab.albums" = "الألبومات";
+"library.tab.artists" = "الفنانون";
+"library.tab.playlists" = "قوائم التشغيل";
+"library.tab.genres" = "الأنواع";
+"library.tab.favorites" = "المفضلة";
+"library.shuffle" = "تشغيل عشوائي";
+"library.sort" = "ترتيب";
+"library.import" = "استيراد";
+"library.rescan" = "إعادة فحص المكتبة";
+"library.scanning" = "جاري فحص المكتبة…";
+"library.empty.title" = "لا توجد أغاني بعد";
+"library.empty.body" = "استورد ملفات صوتية من تطبيق الملفات أو شاركها مع بيمو بلاي للبدء.";
+"library.empty.favorites" = "لا يوجد شيء هنا بعد";
+"library.empty.favorites.body" = "اضغط على القلب في أي أغنية لتحفظها هنا.";
+"library.empty.playlists" = "لا توجد قوائم تشغيل بعد";
+"library.empty.playlists.body" = "أنشئ قائمة تشغيل وأضف إليها الأغاني التي تريدها معًا.";
+
+"search.title" = "بحث";
+"search.placeholder" = "ابحث عن أغنية أو ألبوم أو فنان";
+"search.empty" = "لا نتائج";
+"search.empty.body" = "جرّب كلمة أخرى.";
+"search.songs" = "الأغاني";
+"search.albums" = "الألبومات";
+"search.artists" = "الفنانون";
+
+"player.now_playing" = "قيد التشغيل";
+"player.lyrics" = "كلمات الأغنية";
+"player.queue" = "قائمة الانتظار";
+"player.sleep_timer" = "مؤقت النوم";
+"player.equalizer" = "معادل الصوت";
+"player.shuffle" = "عشوائي";
+"player.repeat" = "تكرار";
+"player.favorite" = "المفضلة";
+"player.no_track" = "لا يوجد تشغيل";
+"player.no_track.body" = "اختر أغنية من المكتبة لتبدأ الاستماع.";
+
+"queue.now_playing" = "قيد التشغيل الآن";
+"queue.next_up" = "التالي";
+"queue.clear" = "مسح قائمة الانتظار";
+"queue.empty" = "قائمة الانتظار فارغة";
+
+"common.play" = "تشغيل";
+"common.pause" = "إيقاف مؤقت";
+"common.next" = "التالي";
+"common.previous" = "السابق";
+"common.cancel" = "إلغاء";
+"common.done" = "تم";
+"common.save" = "حفظ";
+"common.delete" = "حذف";
+"common.rename" = "تغيير الاسم";
+"common.close" = "إغلاق";
+"common.add" = "إضافة";
+"common.ok" = "حسنًا";
+"common.off" = "إيقاف";
+"common.minutes" = "دقائق";
+"common.seconds" = "ثوانٍ";
+"common.songs" = "أغانٍ";
+"common.song" = "أغنية";
+"common.back" = "رجوع";
+"common.more" = "المزيد";
+"common.unknown_artist" = "فنان غير معروف";
+"common.unknown_album" = "ألبوم غير معروف";
+"common.unknown_genre" = "نوع غير معروف";
+"common.minutes_short" = "دقيقة";
+
+"settings.title" = "الإعدادات";
+"settings.appearance" = "المظهر";
+"settings.language" = "اللغة";
+"settings.language.arabic" = "العربية";
+"settings.language.english" = "English";
+"settings.playback" = "التشغيل";
+"settings.crossfade" = "التداخل الصوتي";
+"settings.crossfade.off" = "إيقاف";
+"settings.gapless" = "الانتقال السلس بين المقاطع";
+"settings.gapless.body" = "تحميل المقطع التالي مسبقًا ليبدأ بدون فجوة مسموعة.";
+"settings.equalizer.enabled" = "معادل الصوت";
+"settings.equalizer.body" = "اضبط الصوت عبر معادل من خمسة نطاقات.";
+"settings.library" = "المكتبة";
+"settings.storage" = "المساحة المستخدمة";
+"settings.track_count" = "المقاطع";
+"settings.backup" = "النسخ الاحتياطي";
+"settings.backup.export" = "تصدير نسخة احتياطية";
+"settings.backup.import" = "استعادة نسخة احتياطية";
+"settings.backup.body" = "قوائم التشغيل والمفضلة والكلمات والإحصاءات والإعدادات في ملف JSON واحد.";
+"settings.about" = "حول التطبيق";
+"settings.about.row" = "حول بيمو بلاي";
+"settings.version" = "الإصدار";
+"settings.developer" = "المطور";
+
+"about.title" = "حول التطبيق";
+"about.tagline" = "مشغّل موسيقى محلي أولًا";
+"about.body" = "بيمو بلاي يشغّل الموسيقى الموجودة على جهازك. بدون إعلانات، بدون حساب، وبدون خادم. استورد ملفاتك وكل شيء يبقى على الهاتف.";
+"about.developed_by" = "تطوير";
+"about.developer_name" = "بلال محمد";
+"about.licence" = "الرخصة";
+"about.licence.value" = "GPL-3.0";
+"about.licence.body" = "برنامج حر ومفتوح المصدر. يُنشر السورس مع كل إصدار.";
+"about.privacy" = "الخصوصية";
+"about.privacy.body" = "التطبيق لا يجمع شيئًا ولا يرسل شيئًا. لا يوجد فيه أي كود شبكة.";
+"about.formats" = "الصيغ المدعومة";
+"about.formats.value" = "MP3 وM4A وAAC وFLAC وWAV وAIFF";
+
+"stats.title" = "الإحصاءات";
+"stats.total_time" = "وقت الاستماع";
+"stats.plays" = "مرات التشغيل";
+"stats.top_songs" = "أكثر الأغاني تشغيلًا";
+"stats.top_artists" = "أكثر الفنانين تشغيلًا";
+"stats.empty" = "لا يوجد تشغيل بعد";
+"stats.empty.body" = "تظهر إحصاءات الاستماع هنا بعد تشغيل أي أغنية.";
+
+"playlist.new" = "قائمة تشغيل جديدة";
+"playlist.name_placeholder" = "اسم القائمة";
+"playlist.empty" = "هذه القائمة فارغة";
+"playlist.empty.body" = "أضف أغاني من قائمة المكتبة.";
+"playlist.add_to" = "أضف إلى قائمة تشغيل";
+"playlist.delete_confirm" = "حذف هذه القائمة؟ الأغاني تبقى في مكتبتك.";
+"playlist.created" = "تم إنشاء القائمة";
+"playlist.added" = "تمت الإضافة إلى القائمة";
+"playlist.already_added" = "موجودة بالفعل في القائمة";
+"playlist.remove" = "إزالة من القائمة";
+
+"lyrics.title" = "كلمات الأغنية";
+"lyrics.none" = "لا توجد كلمات لهذه الأغنية";
+"lyrics.none.body" = "أضف ملف .lrc بجانب الملف الصوتي، أو الصق الكلمات هنا.";
+"lyrics.add" = "إضافة كلمات";
+"lyrics.edit" = "تعديل الكلمات";
+"lyrics.synced" = "كلمات متزامنة";
+"lyrics.unsynced" = "كلمات بدون توقيت";
+"lyrics.save" = "حفظ الكلمات";
+"lyrics.saved" = "تم حفظ الكلمات";
+"lyrics.hint" = "الصق كلمات LRC بتوقيتات [mm:ss.xx] للتزامن، أو نصًا عاديًا.";
+
+"sleep.title" = "مؤقت النوم";
+"sleep.off" = "إيقاف";
+"sleep.minutes_format" = "%d دقائق";
+"sleep.end_of_track" = "نهاية المسار الحالي";
+"sleep.custom" = "وقت مخصص";
+"sleep.set" = "ضبط المؤقت";
+"sleep.active" = "المؤقت: %@";
+"sleep.cancelled" = "تم إلغاء المؤقت";
+
+"eq.title" = "معادل الصوت";
+"eq.preset" = "النمط";
+"eq.preset.flat" = "مسطح";
+"eq.preset.rock" = "روك";
+"eq.preset.pop" = "بوب";
+"eq.preset.jazz" = "جاز";
+"eq.preset.classical" = "كلاسيكي";
+"eq.preset.bass" = "تقوية الباس";
+"eq.preset.vocal" = "الصوت";
+"eq.band.60" = "60 هرتز";
+"eq.band.230" = "230 هرتز";
+"eq.band.910" = "910 هرتز";
+"eq.band.3600" = "3.6 كيلوهرتز";
+"eq.band.14000" = "14 كيلوهرتز";
+"eq.enabled" = "مُفعّل";
+"eq.disabled.body" = "شغّل المعادل للتحكم في الصوت.";
+
+"album.song_count" = "%d أغنية";
+"album.play_all" = "تشغيل";
+"artist.albums" = "الألبومات";
+"artist.songs" = "الأغاني";
+
+"sort.title" = "الاسم";
+"sort.artist" = "الفنان";
+"sort.album" = "الألبوم";
+"sort.dateAdded" = "تاريخ الإضافة";
+"sort.duration" = "المدة";
+
+"import.success" = "تمت إضافة %d ملف";
+"import.failed" = "تعذر استيراد %d ملف";
+"import.unsupported" = "صيغة غير مدعومة";
+"import.in_progress" = "جاري الاستيراد…";
+
+"error.file_missing" = "الملف لم يعد موجودًا على الجهاز";
+"error.playback_failed" = "تعذر تشغيل هذا الملف";
+"error.export_failed" = "تعذر كتابة النسخة الاحتياطية";
+"error.restore_failed" = "تعذر قراءة النسخة الاحتياطية";
+
+"misc.developer_line" = "بيمو بلاي · بلال محمد";
