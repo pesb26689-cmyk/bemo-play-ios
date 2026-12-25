@@ -300,10 +300,10 @@ final class BemoPlayWalkthroughTests: XCTestCase {
 
         // 1. Save a bookmark mid-track, then change the playback speed.
         app.buttons["nav.library"].tap()
-        XCTAssertTrue(app.buttons["song.row.Kareem - Night Drive"].waitForExistence(timeout: 10))
-        app.buttons["song.row.Kareem - Night Drive"].tap()
+        XCTAssertTrue(app.buttons["song.row.Night Drive"].waitForExistence(timeout: 10))
+        app.buttons["song.row.Night Drive"].tap()
         XCTAssertTrue(app.staticTexts["player.title"].waitForExistence(timeout: 10))
-        XCTAssertEqual(app.staticTexts["player.title"].label, "Kareem - Night Drive")
+        XCTAssertEqual(app.staticTexts["player.title"].label, "Night Drive")
 
         let slider = app.sliders["player.slider"]
         XCTAssertTrue(slider.waitForExistence(timeout: 10))
@@ -333,11 +333,11 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         XCTAssertTrue(app.buttons["settings.duplicates"].waitForExistence(timeout: 5), "settings lists the duplicate finder")
         app.buttons["settings.duplicates"].tap()
         XCTAssertTrue(
-            app.staticTexts["duplicates.group.Morning Light"].waitForExistence(timeout: 10),
+            app.staticTexts["duplicates.group.Live Intro"].waitForExistence(timeout: 10),
             "the duplicate pair is reported"
         )
         attach(app, "en-22-duplicates")
-        XCTAssertTrue(tapIdentifier(app, "duplicates.delete.Morning Light"), "the group offers to delete the extra copies")
+        XCTAssertTrue(tapIdentifier(app, "duplicates.delete.Live Intro"), "the group offers to delete the extra copies")
         XCTAssertTrue(tapAny(app, ["Keep one, delete the rest"], timeout: 6), "the confirmation dialog appears")
         let cleared = app.descendants(matching: .any).matching(identifier: "duplicates.empty").firstMatch
         XCTAssertTrue(
@@ -351,13 +351,13 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         XCTAssertTrue(app.buttons["settings.bookmarks"].waitForExistence(timeout: 10), "settings lists the bookmarks screen")
         app.buttons["settings.bookmarks"].tap()
         XCTAssertTrue(
-            app.staticTexts["bookmarks.group.Kareem - Night Drive"].waitForExistence(timeout: 10),
+            app.staticTexts["bookmarks.group.Night Drive"].waitForExistence(timeout: 10),
             "the bookmark is grouped under its song"
         )
         attach(app, "en-24-bookmarks")
-        XCTAssertTrue(tapIdentifier(app, "bookmarks.row.Kareem - Night Drive.0"), "the bookmark row opens the player")
+        XCTAssertTrue(tapIdentifier(app, "bookmarks.row.Night Drive.0"), "the bookmark row opens the player")
         XCTAssertTrue(app.staticTexts["player.title"].waitForExistence(timeout: 15))
-        XCTAssertEqual(app.staticTexts["player.title"].label, "Kareem - Night Drive")
+        XCTAssertEqual(app.staticTexts["player.title"].label, "Night Drive")
         let elapsed = app.staticTexts["player.elapsed"]
         XCTAssertTrue(elapsed.waitForExistence(timeout: 10))
         XCTAssertNotEqual(elapsed.label, "0:00", "the player resumed at the bookmarked position")
@@ -374,7 +374,7 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         XCTAssertTrue(app.staticTexts["folder.title"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.staticTexts["folder.title"].label, "Archive")
         XCTAssertTrue(
-            app.buttons["song.row.Morning Light"].firstMatch.waitForExistence(timeout: 10),
+            app.buttons["song.row.Live Intro"].firstMatch.waitForExistence(timeout: 10),
             "the folder lists the song inside it"
         )
         attach(app, "en-27-folder-detail")
@@ -389,8 +389,8 @@ final class BemoPlayWalkthroughTests: XCTestCase {
 
         // 1. Edit a song's information from the player.
         app.buttons["nav.library"].tap()
-        XCTAssertTrue(app.buttons["song.row.Kareem - Night Drive"].waitForExistence(timeout: 10))
-        app.buttons["song.row.Kareem - Night Drive"].tap()
+        XCTAssertTrue(app.buttons["song.row.Night Drive"].waitForExistence(timeout: 10))
+        app.buttons["song.row.Night Drive"].tap()
         XCTAssertTrue(app.staticTexts["player.title"].waitForExistence(timeout: 10))
         XCTAssertTrue(app.buttons["player.editInfo"].waitForExistence(timeout: 5), "the player offers Edit info")
         app.buttons["player.editInfo"].tap()

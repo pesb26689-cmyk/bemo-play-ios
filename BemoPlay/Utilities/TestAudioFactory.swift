@@ -60,7 +60,7 @@ enum TestAudioFactory {
         // copy of Morning Light in another folder so the duplicate finder has a real
         // match to report.
         try write(
-            .init(fileName: "Nour - Morning Light.wav", seconds: 26, frequency: 440),
+            .init(fileName: "Kareem - Live Intro.wav", seconds: 12, frequency: 261.63),
             to: directory.appendingPathComponent("Archive", isDirectory: true)
         )
         try write(
