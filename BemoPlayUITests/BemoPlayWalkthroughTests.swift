@@ -109,13 +109,17 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         waitForExpectations(timeout: 8)
         attach(app, "en-08-player-next-track")
 
+        // Seek to the start first: "previous" restarts the track when it has been
+        // playing for more than three seconds, which is the intended behaviour.
+        let slider = app.sliders["player.slider"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 10))
+        slider.adjust(toNormalizedSliderPosition: 0)
+        Thread.sleep(forTimeInterval: 0.8)
         app.buttons["player.previous"].tap()
         expectation(for: NSPredicate(format: "label == %@", "Morning Light"), evaluatedWith: titleLabel)
         waitForExpectations(timeout: 8)
 
-        // Seek with the real slider
-        let slider = app.sliders["player.slider"]
-        XCTAssertTrue(slider.waitForExistence(timeout: 10))
+        // Seek forward with the real slider
         let beforeSeek = elapsed.label
         slider.adjust(toNormalizedSliderPosition: 0.7)
         Thread.sleep(forTimeInterval: 1.5)
