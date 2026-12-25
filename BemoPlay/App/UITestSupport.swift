@@ -26,8 +26,9 @@ enum UITestSupport {
             window.drawHierarchy(in: window.bounds, afterScreenUpdates: true)
         }
         guard let data = image.pngData() else { return }
+        let language = ProcessInfo.processInfo.environment["BEMO_UITEST_LANGUAGE"] ?? "xx"
         try? FileManager.default.createDirectory(at: screenshotsDirectory, withIntermediateDirectories: true)
-        try? data.write(to: screenshotsDirectory.appendingPathComponent("\(name).png"))
+        try? data.write(to: screenshotsDirectory.appendingPathComponent("\(language)-\(name).png"))
     }
 }
 
