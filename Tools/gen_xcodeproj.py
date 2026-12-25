@@ -26,6 +26,11 @@ def collect(folder, extensions):
     base = os.path.join(ROOT, folder)
     for dirpath, dirnames, filenames in os.walk(base):
         dirnames.sort()
+        # An asset catalog is a directory but must be treated as one resource file.
+        for name in list(dirnames):
+            if os.path.splitext(name)[1] in extensions:
+                found.append(os.path.relpath(os.path.join(dirpath, name), ROOT))
+                dirnames.remove(name)
         for name in sorted(filenames):
             if os.path.splitext(name)[1] in extensions:
                 rel = os.path.relpath(os.path.join(dirpath, name), ROOT)
@@ -133,6 +138,12 @@ def main():
         }.get(ext, "text")
 
     # Simpler approach: one flat group per folder with nested groups
+    def is_group_directory(relative):
+        base = os.path.basename(relative)
+        if base.endswith(".xcassets") or base.endswith(".bundle") or base.endswith(".xcodeproj"):
+            return False
+        return os.path.isdir(os.path.join(ROOT, relative))
+
     groups_spec = []
     def add_group(path_prefix, name, children, is_main=False):
         key = uid("group", path_prefix)
@@ -142,7 +153,7 @@ def main():
         files = []
         for child in children:
             full = os.path.join(path_prefix, child) if path_prefix else child
-            if os.path.isdir(os.path.join(ROOT, full)):
+            if is_group_directory(full):
                 subdirs.setdefault(child, full)
             else:
                 files.append(full)
@@ -218,7 +229,10 @@ def main():
     app_sources = phase(APP, "sources", app_swift, "Sources")
     app_resources = phase(APP, "resources", app_strings + app_assets, "Resources")
     app_frameworks = phase(APP, "frameworks", [], "Frameworks")
+    for path in app_strings:
+        project.build_file(TESTS, path, "text.plist.strings")
     test_sources = phase(TESTS, "sources", test_swift + [p for p in app_swift if (TESTS, p) in project.build_files], "Sources")
+    test_resources = phase(TESTS, "resources", app_strings, "Resources")
     test_frameworks = phase(TESTS, "frameworks", [], "Frameworks")
     uitest_sources = phase(UITESTS, "sources", uitest_swift, "Sources")
     uitest_frameworks = phase(UITESTS, "frameworks", [], "Frameworks")
@@ -257,7 +271,7 @@ def main():
     )
     project.objects.append(
         f'\t\t{test_target} /* {TESTS} */ = {{isa = PBXNativeTarget; buildConfigurationList = {uid("configlist", TESTS)}; '
-        f'buildPhases = ({test_sources}, {test_frameworks},); buildRules = (); dependencies = ({test_dependency},); '
+        f'buildPhases = ({test_sources}, {test_frameworks}, {test_resources},); buildRules = (); dependencies = ({test_dependency},); '
         f'name = {TESTS}; productName = {TESTS}; productReference = {test_product}; '
         f'productType = "com.apple.product-type.bundle.unit-test"; }};'
     )

@@ -9,29 +9,42 @@ struct PlayerView: View {
     private var player: PlaybackEngine { app.player }
 
     var body: some View {
-        ZStack {
-            BemoGradient.canvas.ignoresSafeArea()
-            Circle()
-                .fill(RadialGradient(colors: [glowColor.opacity(0.35), .clear], center: .center, startRadius: 10, endRadius: 420))
-                .frame(width: 640, height: 640)
-                .offset(y: -180)
-                .ignoresSafeArea()
-
-            VStack(spacing: 18) {
-                header
-                artwork
-                titleBlock
-                progressBlock
-                transport
-                secondaryControls
-                Spacer(minLength: 0)
-            }
-            .padding(.horizontal, 22)
-            .padding(.top, 8)
+        VStack(spacing: 18) {
+            header
+            artwork
+            titleBlock
+            progressBlock
+            transport
+            secondaryControls
+            Spacer(minLength: 0)
         }
+        .padding(.horizontal, 22)
+        .padding(.top, 8)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(backdrop)
         .captureForUITest("02-player")
         .onAppear { updateGlow() }
         .onChange(of: player.currentTrack?.id) { _ in updateGlow() }
+    }
+
+    /// The decorative canvas lives in the background so its fixed size can never
+    /// widen the layout (a ZStack would size itself to the largest child).
+    private var backdrop: some View {
+        ZStack {
+            BemoGradient.canvas
+            Circle()
+                .fill(
+                    RadialGradient(
+                        colors: [glowColor.opacity(0.35), .clear],
+                        center: .center,
+                        startRadius: 10,
+                        endRadius: 420
+                    )
+                )
+                .frame(width: 620, height: 620)
+                .offset(y: -200)
+        }
+        .ignoresSafeArea()
     }
 
     private func updateGlow() {

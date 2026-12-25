@@ -219,13 +219,22 @@ final class SettingsStoreTests: XCTestCase {
 }
 
 final class LocalizationTests: XCTestCase {
-    /// The unit tests run inside the app bundle, but `Bundle.main` is the test runner,
-    /// so the host app is found by walking up from the test bundle
-    /// (`<App>.app/PlugIns/<Tests>.xctest`).
+    /// The strings are copied into both the app and the test bundle; the first
+    /// candidate that actually contains them wins.
     private var appBundle: Bundle {
         let testBundle = Bundle(for: LocalizationTests.self)
-        let appURL = testBundle.bundleURL.deletingLastPathComponent().deletingLastPathComponent()
-        return Bundle(url: appURL) ?? .main
+        let candidates: [URL] = [
+            testBundle.bundleURL,
+            testBundle.bundleURL.deletingLastPathComponent(),
+            testBundle.bundleURL.deletingLastPathComponent().deletingLastPathComponent(),
+            Bundle.main.bundleURL
+        ]
+        for url in candidates {
+            if let bundle = Bundle(url: url), bundle.path(forResource: "en", ofType: "lproj") != nil {
+                return bundle
+            }
+        }
+        return testBundle
     }
 
     private func keys(for language: String) -> Set<String> {

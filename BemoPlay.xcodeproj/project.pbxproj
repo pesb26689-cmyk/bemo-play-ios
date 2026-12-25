@@ -79,6 +79,8 @@
 		00AAAB5E6B1694CAEAD37FE8 /* Localizable.strings in BemoPlay */ = {isa = PBXBuildFile; fileRef = 2278BB381533821E82CD0D33 /* Localizable.strings */; };
 		57C6BB277F79D719B96DAD6A /* Localizable.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = "Localizable.strings"; path = "Localizable.strings"; sourceTree = "<group>"; };
 		A038A220A9446ED7900E8C6D /* Localizable.strings in BemoPlay */ = {isa = PBXBuildFile; fileRef = 57C6BB277F79D719B96DAD6A /* Localizable.strings */; };
+		09E5DB31E571AF28962C885B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; name = "Assets.xcassets"; path = "Assets.xcassets"; sourceTree = "<group>"; };
+		8CC056F60F74E7CD448A223F /* Assets.xcassets in BemoPlay */ = {isa = PBXBuildFile; fileRef = 09E5DB31E571AF28962C885B /* Assets.xcassets */; };
 		C33467DF511F16617F0C6D1E /* LRCParserTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LRCParserTests.swift"; path = "LRCParserTests.swift"; sourceTree = "<group>"; };
 		4BB1CCA8183EFA781F50F6A4 /* LRCParserTests.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = C33467DF511F16617F0C6D1E /* LRCParserTests.swift */; };
 		0DE9D27FCBA9EFD114371A19 /* PlaybackQueueTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlaybackQueueTests.swift"; path = "PlaybackQueueTests.swift"; sourceTree = "<group>"; };
@@ -181,36 +183,6 @@
 				EC06A9C7D764611E659CF782 /* Playlist.swift */,
 				279B551106FE48B64BBBE417 /* Track.swift */,
 			); path = "Models"; sourceTree = "<group>"; };
-		74B16294590DC5D1372D75A8 /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text; name = "Contents.json"; path = "Contents.json"; sourceTree = "<group>"; };
-		B077FE049148A1262BC24004 /* AccentColor.colorset */ = {isa = PBXGroup; children = (
-				74B16294590DC5D1372D75A8 /* Contents.json */,
-			); path = "AccentColor.colorset"; sourceTree = "<group>"; };
-		8108FC83783504BF01B2C62A /* AppIcon-1024.png */ = {isa = PBXFileReference; lastKnownFileType = text; name = "AppIcon-1024.png"; path = "AppIcon-1024.png"; sourceTree = "<group>"; };
-		3DA3704B63D9F109575804B7 /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text; name = "Contents.json"; path = "Contents.json"; sourceTree = "<group>"; };
-		FDCB1D47548A33C81BB2CC37 /* AppIcon.appiconset */ = {isa = PBXGroup; children = (
-				8108FC83783504BF01B2C62A /* AppIcon-1024.png */,
-				3DA3704B63D9F109575804B7 /* Contents.json */,
-			); path = "AppIcon.appiconset"; sourceTree = "<group>"; };
-		73782860F91393BEF2698756 /* BemoLogo.png */ = {isa = PBXFileReference; lastKnownFileType = text; name = "BemoLogo.png"; path = "BemoLogo.png"; sourceTree = "<group>"; };
-		5995B8A1C10359E075811EAB /* BemoLogo@2x.png */ = {isa = PBXFileReference; lastKnownFileType = text; name = "BemoLogo@2x.png"; path = "BemoLogo@2x.png"; sourceTree = "<group>"; };
-		EE198EE0F2505B6052C8A8DC /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text; name = "Contents.json"; path = "Contents.json"; sourceTree = "<group>"; };
-		C26AE84199690ADDBB719D93 /* BemoLogo.imageset */ = {isa = PBXGroup; children = (
-				73782860F91393BEF2698756 /* BemoLogo.png */,
-				5995B8A1C10359E075811EAB /* BemoLogo@2x.png */,
-				EE198EE0F2505B6052C8A8DC /* Contents.json */,
-			); path = "BemoLogo.imageset"; sourceTree = "<group>"; };
-		625E500097B538E0763940BF /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text; name = "Contents.json"; path = "Contents.json"; sourceTree = "<group>"; };
-		D82878AECE7B9FABA1203C40 /* LaunchBackground.colorset */ = {isa = PBXGroup; children = (
-				625E500097B538E0763940BF /* Contents.json */,
-			); path = "LaunchBackground.colorset"; sourceTree = "<group>"; };
-		FEDC02C979F087F3C2FA0ED4 /* Contents.json */ = {isa = PBXFileReference; lastKnownFileType = text; name = "Contents.json"; path = "Contents.json"; sourceTree = "<group>"; };
-		764F5046A71742FB02120657 /* Assets.xcassets */ = {isa = PBXGroup; children = (
-				B077FE049148A1262BC24004 /* AccentColor.colorset */,
-				FDCB1D47548A33C81BB2CC37 /* AppIcon.appiconset */,
-				C26AE84199690ADDBB719D93 /* BemoLogo.imageset */,
-				D82878AECE7B9FABA1203C40 /* LaunchBackground.colorset */,
-				FEDC02C979F087F3C2FA0ED4 /* Contents.json */,
-			); path = "Assets.xcassets"; sourceTree = "<group>"; };
 		9A8595CFC24D15B40A3E1259 /* ar.lproj */ = {isa = PBXGroup; children = (
 				2278BB381533821E82CD0D33 /* Localizable.strings */,
 			); path = "ar.lproj"; sourceTree = "<group>"; };
@@ -219,9 +191,9 @@
 			); path = "en.lproj"; sourceTree = "<group>"; };
 		6EF8F3763A91F0EA62D9C398 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "Info.plist"; path = "Info.plist"; sourceTree = "<group>"; };
 		7C7411DC0135E53A4ADE8576 /* Resources */ = {isa = PBXGroup; children = (
-				764F5046A71742FB02120657 /* Assets.xcassets */,
 				9A8595CFC24D15B40A3E1259 /* ar.lproj */,
 				1C732B0CD626B2E7F8CEAA49 /* en.lproj */,
+				09E5DB31E571AF28962C885B /* Assets.xcassets */,
 				6EF8F3763A91F0EA62D9C398 /* Info.plist */,
 			); path = "Resources"; sourceTree = "<group>"; };
 		6BDC7351F6FA8E13834D8499 /* Utilities */ = {isa = PBXGroup; children = (
@@ -312,9 +284,12 @@
 		E373869BF5E11E71011EB818 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
 				00AAAB5E6B1694CAEAD37FE8 /* Localizable.strings in BemoPlay */,
 				A038A220A9446ED7900E8C6D /* Localizable.strings in BemoPlay */,
+				8CC056F60F74E7CD448A223F /* Assets.xcassets in BemoPlay */,
 			); runOnlyForDeploymentPostprocessing = 0; };
 		EE8A3059608472E68D7166D9 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
 			); runOnlyForDeploymentPostprocessing = 0; };
+		A1D3980AA3A2D5AF0527C213 /* Localizable.strings in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 2278BB381533821E82CD0D33 /* Localizable.strings */; };
+		3FBD059577F9A280BA0320AE /* Localizable.strings in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 57C6BB277F79D719B96DAD6A /* Localizable.strings */; };
 		F2359DAF975076C7025C96B8 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
 				4BB1CCA8183EFA781F50F6A4 /* LRCParserTests.swift in BemoPlayTests */,
 				28E125791DB6440DAC51B013 /* PlaybackQueueTests.swift in BemoPlayTests */,
@@ -353,6 +328,10 @@
 				8197DCBAB2AABB979E2BB4C2 /* LRCParser.swift in BemoPlayTests */,
 				D0D334F1300524080A91D024 /* TestAudioFactory.swift in BemoPlayTests */,
 			); runOnlyForDeploymentPostprocessing = 0; };
+		DFA77D57AE1D16E914476FCD /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (
+				A1D3980AA3A2D5AF0527C213 /* Localizable.strings in BemoPlayTests */,
+				3FBD059577F9A280BA0320AE /* Localizable.strings in BemoPlayTests */,
+			); runOnlyForDeploymentPostprocessing = 0; };
 		55700E9661DF67B722E796C4 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (
 			); runOnlyForDeploymentPostprocessing = 0; };
 		0AB62D49FD3381DB0B33E3D6 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
@@ -365,7 +344,7 @@
 		3881431EE8C727F8B127E116 = {isa = PBXContainerItemProxy; containerPortal = BDDA1F48097C0373FD15D0DD; proxyType = 1; remoteGlobalIDString = 4F0B3A91FAD338BBCB492E14; remoteInfo = BemoPlay; };
 		66ABC6626DC6349473292AE6 = {isa = PBXContainerItemProxy; containerPortal = BDDA1F48097C0373FD15D0DD; proxyType = 1; remoteGlobalIDString = 4F0B3A91FAD338BBCB492E14; remoteInfo = BemoPlay; };
 		4F0B3A91FAD338BBCB492E14 /* BemoPlay */ = {isa = PBXNativeTarget; buildConfigurationList = DA5AD2E8EE9D86A85BAE75B5; buildPhases = (BD2470F445018AF0F7460C02, EE8A3059608472E68D7166D9, E373869BF5E11E71011EB818,); buildRules = (); dependencies = (); name = BemoPlay; productName = BemoPlay; productReference = DFECC9B373E31B80C4B83041; productType = "com.apple.product-type.application"; };
-		63A60B5F000F4EF6A3D17620 /* BemoPlayTests */ = {isa = PBXNativeTarget; buildConfigurationList = E3744046B06719D9DCB7574F; buildPhases = (F2359DAF975076C7025C96B8, 55700E9661DF67B722E796C4,); buildRules = (); dependencies = (7351CED8F888A50D5AA62A7E,); name = BemoPlayTests; productName = BemoPlayTests; productReference = D14DBC2155903C93F081CBE2; productType = "com.apple.product-type.bundle.unit-test"; };
+		63A60B5F000F4EF6A3D17620 /* BemoPlayTests */ = {isa = PBXNativeTarget; buildConfigurationList = E3744046B06719D9DCB7574F; buildPhases = (F2359DAF975076C7025C96B8, 55700E9661DF67B722E796C4, DFA77D57AE1D16E914476FCD,); buildRules = (); dependencies = (7351CED8F888A50D5AA62A7E,); name = BemoPlayTests; productName = BemoPlayTests; productReference = D14DBC2155903C93F081CBE2; productType = "com.apple.product-type.bundle.unit-test"; };
 		2BD0789CDC72EBD723135D2E /* BemoPlayUITests */ = {isa = PBXNativeTarget; buildConfigurationList = 8B4E6249242DD13D858B9DEF; buildPhases = (0AB62D49FD3381DB0B33E3D6, 986E90B6099BB386FA14BF52,); buildRules = (); dependencies = (457FACA13DD98252CD410024,); name = BemoPlayUITests; productName = BemoPlayUITests; productReference = 9B6A7FC7249D3FAD3837926D; productType = "com.apple.product-type.bundle.ui-testing"; };
 		B440C1179025A111AB9FCE22 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
