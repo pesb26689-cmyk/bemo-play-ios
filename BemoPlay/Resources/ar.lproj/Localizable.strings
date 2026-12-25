@@ -20,12 +20,12 @@
 "home.newest" = "أحدث الإضافات";
 "home.favorites" = "المفضلة";
 "home.discover.title" = "اكتشف موسيقاك";
-"home.discover.body" = "ستظهر هنا أغانيك المفضلة ومزيجاتك المخصصة وقوائم التشغيل.";
+"home.discover.body" = "ستظهر هنا ملفاتك المفضلة ومزيجاتك المخصصة وقوائم التشغيل.";
 "home.discover.browse" = "تصفح الموسيقى";
 "home.discover.import" = "استيراد المقاطع";
 
 "library.title" = "المكتبة";
-"library.tab.songs" = "الأغاني";
+"library.tab.songs" = "الملفات";
 "library.tab.albums" = "الألبومات";
 "library.tab.artists" = "الفنانون";
 "library.tab.playlists" = "قوائم التشغيل";
@@ -36,18 +36,18 @@
 "library.import" = "استيراد";
 "library.rescan" = "إعادة فحص المكتبة";
 "library.scanning" = "جاري فحص المكتبة…";
-"library.empty.title" = "لا توجد أغاني بعد";
+"library.empty.title" = "لا توجد ملفات بعد";
 "library.empty.body" = "استورد ملفات صوتية من تطبيق الملفات أو شاركها مع بيمو بلاي للبدء.";
 "library.empty.favorites" = "لا يوجد شيء هنا بعد";
-"library.empty.favorites.body" = "اضغط على القلب في أي أغنية لتحفظها هنا.";
+"library.empty.favorites.body" = "اضغط على القلب في أي ملف لتحفظه هنا.";
 "library.empty.playlists" = "لا توجد قوائم تشغيل بعد";
-"library.empty.playlists.body" = "أنشئ قائمة تشغيل وأضف إليها الأغاني التي تريدها معًا.";
+"library.empty.playlists.body" = "أنشئ قائمة تشغيل وأضف إليها الملفات التي تريدها معًا.";
 
 "search.title" = "بحث";
-"search.placeholder" = "ابحث عن أغنية أو ألبوم أو فنان";
+"search.placeholder" = "ابحث عن ملف أو ألبوم أو فنان";
 "search.empty" = "لا نتائج";
 "search.empty.body" = "جرّب كلمة أخرى.";
-"search.songs" = "الأغاني";
+"search.songs" = "الملفات";
 "search.albums" = "الألبومات";
 "search.artists" = "الفنانون";
 
@@ -60,7 +60,7 @@
 "player.repeat" = "تكرار";
 "player.favorite" = "المفضلة";
 "player.no_track" = "لا يوجد تشغيل";
-"player.no_track.body" = "اختر أغنية من المكتبة لتبدأ الاستماع.";
+"player.no_track.body" = "اختر ملفًا من المكتبة لتبدأ الاستماع.";
 
 "queue.now_playing" = "قيد التشغيل الآن";
 "queue.next_up" = "التالي";
@@ -82,8 +82,8 @@
 "common.off" = "إيقاف";
 "common.minutes" = "دقائق";
 "common.seconds" = "ثوانٍ";
-"common.songs" = "أغانٍ";
-"common.song" = "أغنية";
+"common.songs" = "ملفات";
+"common.song" = "ملف";
 "common.back" = "رجوع";
 "common.more" = "المزيد";
 "common.unknown_artist" = "فنان غير معروف";
@@ -131,17 +131,17 @@
 "stats.title" = "الإحصاءات";
 "stats.total_time" = "وقت الاستماع";
 "stats.plays" = "مرات التشغيل";
-"stats.top_songs" = "أكثر الأغاني تشغيلًا";
+"stats.top_songs" = "أكثر الملفات تشغيلًا";
 "stats.top_artists" = "أكثر الفنانين تشغيلًا";
 "stats.empty" = "لا يوجد تشغيل بعد";
-"stats.empty.body" = "تظهر إحصاءات الاستماع هنا بعد تشغيل أي أغنية.";
+"stats.empty.body" = "تظهر إحصاءات الاستماع هنا بعد تشغيل أي ملف.";
 
 "playlist.new" = "قائمة تشغيل جديدة";
 "playlist.name_placeholder" = "اسم القائمة";
 "playlist.empty" = "هذه القائمة فارغة";
-"playlist.empty.body" = "أضف أغاني من قائمة المكتبة.";
+"playlist.empty.body" = "أضف ملفات من قائمة المكتبة.";
 "playlist.add_to" = "أضف إلى قائمة تشغيل";
-"playlist.delete_confirm" = "حذف هذه القائمة؟ الأغاني تبقى في مكتبتك.";
+"playlist.delete_confirm" = "حذف هذه القائمة؟ الملفات تبقى في مكتبتك.";
 "playlist.created" = "تم إنشاء القائمة";
 "playlist.added" = "تمت الإضافة إلى القائمة";
 "playlist.already_added" = "موجودة بالفعل في القائمة";
@@ -184,10 +184,10 @@
 "eq.enabled" = "مُفعّل";
 "eq.disabled.body" = "شغّل المعادل للتحكم في الصوت.";
 
-"album.song_count" = "%d أغنية";
+"album.song_count" = "%d ملفات";
 "album.play_all" = "تشغيل";
 "artist.albums" = "الألبومات";
-"artist.songs" = "الأغاني";
+"artist.songs" = "الملفات";
 
 "sort.title" = "الاسم";
 "sort.artist" = "الفنان";
