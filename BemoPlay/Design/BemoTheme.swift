@@ -3,6 +3,18 @@ import SwiftUI
 /// Bemo Play design tokens, ported one to one from the Android app's
 /// `BemoPalette` / `BemoShapes` so both platforms carry the same identity.
 enum BemoPalette {
+    /// The style in use. A reference box rather than a mutable static, so the whole
+    /// app can read it from anywhere without concurrency surprises.
+    final class ThemeBox {
+        var style: BemoPaletteStyle = BemoPaletteStyle.fallback
+    }
+
+    static let theme = ThemeBox()
+
+    static func apply(_ style: BemoPaletteStyle) {
+        theme.style = style
+    }
+
     // Obsidian velvet canvas
     static let backgroundTop = Color(hex: 0x131029)
     static let background = Color(hex: 0x07070F)
@@ -15,16 +27,16 @@ enum BemoPalette {
     static let cardBorder = Color.white.opacity(0.13)
     static let cardBorderStrong = Color(hex: 0x8F6BFF, alpha: 0.28)
 
-    // Bemo Play logo neon spectrum
-    static let neonCyan = Color(hex: 0x00C2FF)
-    static let neonIndigo = Color(hex: 0x5E52FF)
-    static let neonViolet = Color(hex: 0x9353FF)
-    static let neonMagenta = Color(hex: 0xEC48D1)
+    // Bemo Play logo neon spectrum, following the selected palette style
+    static var neonCyan: Color { Color(hex: theme.style.cyan) }
+    static var neonIndigo: Color { Color(hex: theme.style.indigo) }
+    static var neonViolet: Color { Color(hex: theme.style.violet) }
+    static var neonMagenta: Color { Color(hex: theme.style.magenta) }
 
     // Accents
-    static let glow = neonViolet
-    static let accent = Color(hex: 0x7F5BFF)
-    static let accentSoft = Color(hex: 0xC4B5FD)
+    static var glow: Color { neonViolet }
+    static var accent: Color { Color(hex: theme.style.accent) }
+    static var accentSoft: Color { Color(hex: theme.style.accentSoft) }
 
     // Typography
     static let textPrimary = Color(hex: 0xF6F5FC)
@@ -37,9 +49,9 @@ enum BemoPalette {
     static let selectedChipText = Color(hex: 0x0E0922)
 
     // Daily Mix luminous silk banner
-    static let bannerPink = Color(hex: 0xF5B8EC)
-    static let bannerLavender = Color(hex: 0xC2B7FF)
-    static let bannerBlue = Color(hex: 0xA6E3FF)
+    static var bannerPink: Color { Color(hex: theme.style.bannerPink) }
+    static var bannerLavender: Color { Color(hex: theme.style.bannerLavender) }
+    static var bannerBlue: Color { Color(hex: theme.style.bannerBlue) }
     static let bannerText = Color(hex: 0x140D2B)
 
     static let danger = Color(hex: 0xFF6B8A)

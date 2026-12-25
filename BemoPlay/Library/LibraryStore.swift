@@ -1,5 +1,19 @@
 import Foundation
 
+/// Edits the user made to a track's displayed information. Stored in the app, keyed
+/// by the track's path, and re-applied whenever the library is scanned.
+struct TrackOverride: Codable, Hashable {
+    var title: String?
+    var artist: String?
+    var album: String?
+    var albumArtist: String?
+    var genre: String?
+
+    var isEmpty: Bool {
+        [title, artist, album, albumArtist, genre].allSatisfy { ($0 ?? "").isEmpty }
+    }
+}
+
 struct ImportSummary {
     var added: Int = 0
     var failed: Int = 0
@@ -14,10 +28,12 @@ final class LibraryStore: ObservableObject {
     @Published private(set) var isScanning = false
     @Published private(set) var hasLoaded = false
     @Published var favorites: Set<String> = []
+    @Published private(set) var overrides: [String: TrackOverride] = [:]
 
     let root: URL
     private let indexURL: URL
     private let favoritesURL: URL
+    private let overridesURL: URL
     private let artworkDirectory: URL
     private var artworkCache: [String: Data] = [:]
 
@@ -29,12 +45,14 @@ final class LibraryStore: ObservableObject {
         self.root = musicRoot
         self.indexURL = support.appendingPathComponent("library.json")
         self.favoritesURL = support.appendingPathComponent("favorites.json")
+        self.overridesURL = support.appendingPathComponent("overrides.json")
         self.artworkDirectory = caches.appendingPathComponent("Artwork", isDirectory: true)
         try? FileManager.default.createDirectory(at: musicRoot, withIntermediateDirectories: true)
         try? FileManager.default.createDirectory(at: support, withIntermediateDirectories: true)
         try? FileManager.default.createDirectory(at: artworkDirectory, withIntermediateDirectories: true)
         loadIndex()
         loadFavorites()
+        loadOverrides()
     }
 
     // MARK: - Persistence
@@ -65,6 +83,48 @@ final class LibraryStore: ObservableObject {
         if let data = try? JSONEncoder.bemo.encode(Array(favorites)) {
             try? data.write(to: favoritesURL, options: .atomic)
         }
+    }
+
+    private func loadOverrides() {
+        guard let data = try? Data(contentsOf: overridesURL) else { return }
+        overrides = (try? JSONDecoder.bemo.decode([String: TrackOverride].self, from: data)) ?? [:]
+    }
+
+    private func saveOverrides() {
+        if let data = try? JSONEncoder.bemo.encode(overrides) {
+            try? data.write(to: overridesURL, options: .atomic)
+        }
+    }
+
+    /// The edit stored for this track, if any.
+    func override(for track: Track) -> TrackOverride? { overrides[track.id] }
+
+    /// Saves an edit and rebuilds the track from the file plus the stored edit, so
+    /// clearing a field really goes back to what the file itself says.
+    func saveOverride(_ override: TrackOverride, for track: Track) async {
+        if override.isEmpty {
+            overrides.removeValue(forKey: track.id)
+        } else {
+            overrides[track.id] = override
+        }
+        saveOverrides()
+
+        guard let index = tracks.firstIndex(where: { $0.id == track.id }) else { return }
+        var rebuilt = await makeTrack(url: url(for: track), relativePath: track.relativePath)
+        rebuilt.dateAdded = tracks[index].dateAdded
+        tracks[index] = rebuilt
+        tracks = sorted(tracks)
+        saveIndex()
+    }
+
+    static func applying(_ override: TrackOverride, to track: Track) -> Track {
+        var copy = track
+        if let title = override.title, !title.isEmpty { copy.title = title }
+        if let artist = override.artist, !artist.isEmpty { copy.artist = artist }
+        if let album = override.album { copy.album = album }
+        if let albumArtist = override.albumArtist, !albumArtist.isEmpty { copy.albumArtist = albumArtist }
+        if let genre = override.genre { copy.genre = genre }
+        return copy
     }
 
     func toggleFavorite(_ track: Track) {
@@ -137,7 +197,7 @@ final class LibraryStore: ObservableObject {
         } else if let existing = try? Data(contentsOf: artworkURL(for: id)), !existing.isEmpty {
             hasArtwork = true
         }
-        return Track(
+        let built = Track(
             id: id,
             relativePath: relativePath,
             title: title,
@@ -157,6 +217,8 @@ final class LibraryStore: ObservableObject {
             hasArtwork: hasArtwork,
             lyricsSource: .none
         )
+        guard let override = overrides[id] else { return built }
+        return LibraryStore.applying(override, to: built)
     }
 
     private func sorted(_ list: [Track]) -> [Track] {

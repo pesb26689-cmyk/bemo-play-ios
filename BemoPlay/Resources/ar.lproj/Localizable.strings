@@ -227,3 +227,21 @@
 "duplicates.confirm" = "تحذف النسخ التانية؟";
 "duplicates.deleted" = "تم حذف %d نسخة مكررة";
 "player.speed" = "السرعة";
+
+/* أنماط الألوان وبيانات الأغنية */
+"settings.theme" = "نمط الألوان";
+"theme.style.bemo" = "بيمو";
+"theme.style.ocean" = "محيط";
+"theme.style.sunset" = "غروب";
+"theme.style.mint" = "نعناع";
+"edit.info" = "تعديل البيانات";
+"edit.title" = "بيانات الأغنية";
+"edit.body" = "غيّر الاسم أو الفنان أو الألبوم أو فنان الألبوم أو النوع. التغيير بيتحفظ في مكتبة التطبيق ويفضل بعد إعادة الفحص، وملف الصوت نفسه مش بيتعدّل.";
+"edit.field.title" = "الاسم";
+"edit.field.artist" = "الفنان";
+"edit.field.album" = "الألبوم";
+"edit.field.albumArtist" = "فنان الألبوم";
+"edit.field.genre" = "النوع";
+"edit.reset" = "رجّع لبيانات الملف";
+"edit.saved" = "تم حفظ بيانات الأغنية";
+"edit.reset_done" = "رجعت لبيانات الملف الأصلية";

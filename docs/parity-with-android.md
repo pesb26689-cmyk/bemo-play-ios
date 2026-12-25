@@ -41,7 +41,7 @@ smaller than the Android version · **No** = not implemented.
 | Search songs, albums, artists | Yes | `SearchView` |
 | Duplicate finder (same rule as Android) | Yes (new) | `Library/DuplicateFinder.swift`, `DuplicatesView`; `DuplicateFinderTests` |
 | Multi-select and batch edit | No | — |
-| Edit tags inside the app | No | Android writes tags with jaudiotagger |
+| Edit song information (title, artist, album, album artist, genre) | Partial (new) | `EditSongSheet`, `LibraryStore.saveOverride`: the edit is stored in the app's library and re-applied on every scan; the audio file itself is not rewritten (`TrackOverrideTests`) |
 | Custom artist images | No | — |
 | Embedded artwork + dominant colour | Yes | `MetadataReader`, `ColorPalette` |
 | `folder.jpg` artwork | No | iOS reads embedded artwork only |
@@ -98,7 +98,7 @@ smaller than the Android version · **No** = not implemented.
 | Function (Android) | iOS | Evidence |
 | --- | --- | --- |
 | Bemo dark identity, Arabic first with RTL, English | Yes | `BemoTheme`, `L10n`, `testArabicRightToLeftJourney` |
-| Palette styles, nav-bar corner radius, interface scale, compact mode | No | Single fixed theme |
+| Palette styles | Partial (new) | `BemoPaletteStyle`: four styles change the neon spectrum, accents and Daily Mix banner, picked in Settings; nav-bar corner radius, interface scale and compact mode are still missing |
 | Haptics | No | — |
 | Keep the screen awake | No | — |
 | About screen | Yes | `AboutView` |

@@ -2,6 +2,7 @@ import XCTest
 
 /// Unit tests for the functions added to match the Android app: the duplicate
 /// finder, the folder tree, audio bookmarks and the ten band equalizer settings.
+@MainActor
 final class DuplicateFinderTests: XCTestCase {
     private func track(
         _ title: String,
@@ -81,6 +82,7 @@ final class DuplicateFinderTests: XCTestCase {
     }
 }
 
+@MainActor
 final class FolderTreeTests: XCTestCase {
     private func track(_ path: String) -> Track {
         Track(
@@ -177,6 +179,7 @@ final class BookmarksStoreTests: XCTestCase {
     }
 }
 
+@MainActor
 final class EqualizerSettingsTests: XCTestCase {
     func testTenBandsMatchTheAndroidLayout() {
         XCTAssertEqual(SettingsStore.equalizerFrequencies.count, 10)
@@ -260,5 +263,73 @@ final class DailyMixTests: XCTestCase {
             DailyMix.daySeed(for: monday, calendar: calendar),
             DailyMix.daySeed(for: tuesday, calendar: calendar)
         )
+    }
+}
+
+@MainActor
+final class ThemeStyleTests: XCTestCase {
+    func testEveryStyleHasItsOwnColours() {
+        XCTAssertGreaterThanOrEqual(BemoPaletteStyle.all.count, 2)
+        let ids = Set(BemoPaletteStyle.all.map(\.id))
+        XCTAssertEqual(ids.count, BemoPaletteStyle.all.count, "style ids are unique")
+        for style in BemoPaletteStyle.all {
+            XCTAssertNotEqual(style.cyan, style.magenta, "\(style.id) needs a real spectrum")
+        }
+    }
+
+    func testUnknownStyleFallsBackAndApplyChangesThePalette() {
+        XCTAssertEqual(BemoPaletteStyle.named("does-not-exist").id, BemoPaletteStyle.fallback.id)
+        let original = BemoPalette.theme.style
+        defer { BemoPalette.apply(original) }
+        BemoPalette.apply(BemoPaletteStyle.named("ocean"))
+        XCTAssertEqual(BemoPalette.theme.style.id, "ocean")
+    }
+}
+
+@MainActor
+final class TrackOverrideTests: XCTestCase {
+    private func track() -> Track {
+        Track(
+            id: LibraryStore.identifier(for: "a.wav"),
+            relativePath: "a.wav",
+            title: "Night Drive",
+            artist: "Kareem",
+            album: "Album",
+            albumArtist: "Kareem",
+            genre: "Pop",
+            trackNumber: 1,
+            discNumber: 1,
+            year: 2024,
+            duration: 30,
+            fileFormat: "WAV",
+            sampleRate: 44_100,
+            bitrate: 0,
+            fileSize: 1_000,
+            dateAdded: Date(timeIntervalSince1970: 0),
+            hasArtwork: false,
+            lyricsSource: .none
+        )
+    }
+
+    func testApplyingAnOverrideReplacesOnlyTheEditedFields() {
+        let edited = LibraryStore.applying(
+            TrackOverride(title: "Night Drive (Edited)", artist: "Kareem Y"),
+            to: track()
+        )
+        XCTAssertEqual(edited.title, "Night Drive (Edited)")
+        XCTAssertEqual(edited.artist, "Kareem Y")
+        XCTAssertEqual(edited.album, "Album")
+        XCTAssertEqual(edited.relativePath, "a.wav")
+    }
+
+    func testEmptyTitleFallsBackToTheFile() {
+        let edited = LibraryStore.applying(TrackOverride(title: ""), to: track())
+        XCTAssertEqual(edited.title, "Night Drive")
+    }
+
+    func testEmptyOverrideIsDetected() {
+        XCTAssertTrue(TrackOverride().isEmpty)
+        XCTAssertTrue(TrackOverride(title: "", album: "").isEmpty)
+        XCTAssertFalse(TrackOverride(genre: "Jazz").isEmpty)
     }
 }

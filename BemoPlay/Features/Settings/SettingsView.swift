@@ -106,6 +106,27 @@ struct SettingsView: View {
                     languageButton(code: "ar", title: app.t("settings.language.arabic"))
                     languageButton(code: "en", title: app.t("settings.language.english"))
                 }
+
+                Text(app.t("settings.theme"))
+                    .font(BemoFont.caption(12))
+                    .foregroundStyle(BemoPalette.textSecondary)
+                ScrollView(.horizontal) {
+                    HStack(spacing: 8) {
+                        ForEach(BemoPaletteStyle.all) { style in
+                            BemoChip(
+                                title: app.t(style.titleKey),
+                                selected: app.settings.themeStyle == style.id
+                            ) {
+                                withAnimation(.easeInOut(duration: 0.2)) {
+                                    app.setThemeStyle(style.id)
+                                }
+                            }
+                            .accessibilityIdentifier("settings.theme.\(style.id)")
+                        }
+                    }
+                    .padding(.vertical, 2)
+                }
+                .scrollIndicators(.hidden)
             }
         }
     }

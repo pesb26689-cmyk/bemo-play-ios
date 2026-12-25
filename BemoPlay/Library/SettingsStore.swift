@@ -29,6 +29,9 @@ final class SettingsStore: ObservableObject {
     @Published var playbackSpeed: Double {
         didSet { defaults.set(playbackSpeed, forKey: Keys.playbackSpeed) }
     }
+    @Published var themeStyle: String {
+        didSet { defaults.set(themeStyle, forKey: Keys.themeStyle) }
+    }
 
     private let defaults: UserDefaults
 
@@ -41,6 +44,7 @@ final class SettingsStore: ObservableObject {
         static let equalizerGains = "bemo.eq.gains"
         static let sort = "bemo.library.sort"
         static let playbackSpeed = "bemo.player.speed"
+        static let themeStyle = "bemo.theme.style"
     }
 
     init(defaults: UserDefaults = .standard) {
@@ -57,6 +61,7 @@ final class SettingsStore: ObservableObject {
         self.sortOrder = LibrarySort(rawValue: defaults.string(forKey: Keys.sort) ?? "") ?? .title
         let storedSpeed = defaults.object(forKey: Keys.playbackSpeed) as? Double ?? 1.0
         self.playbackSpeed = min(max(storedSpeed, SettingsStore.minSpeed), SettingsStore.maxSpeed)
+        self.themeStyle = BemoPaletteStyle.named(defaults.string(forKey: Keys.themeStyle) ?? BemoPaletteStyle.fallback.id).id
     }
 
     static let minSpeed: Double = 0.5

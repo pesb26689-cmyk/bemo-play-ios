@@ -25,6 +25,7 @@ final class AppModel: ObservableObject {
     @Published var showStats = false
     @Published var showBookmarks = false
     @Published var showDuplicates = false
+    @Published var editingTrack: Track?
     @Published var toast: String?
     @Published var isImporting = false
 
@@ -59,6 +60,10 @@ final class AppModel: ObservableObject {
         forward(lyrics)
         forward(bookmarks)
 
+        BemoPalette.apply(BemoPaletteStyle.named(settings.themeStyle))
+        settings.$themeStyle.sink { style in
+            BemoPalette.apply(BemoPaletteStyle.named(style))
+        }.store(in: &cancellables)
         applyEqualizerSettings()
         settings.$equalizerEnabled.sink { [weak self] _ in self?.applyEqualizerSettings() }.store(in: &cancellables)
         settings.$equalizerGains.sink { [weak self] _ in self?.applyEqualizerSettings() }.store(in: &cancellables)
@@ -94,6 +99,14 @@ final class AppModel: ObservableObject {
     }
 
     var isRightToLeft: Bool { settings.isRightToLeft }
+
+    /// Switches the palette style. Views read BemoPalette while they build, so the
+    /// change is announced through the model.
+    func setThemeStyle(_ id: String) {
+        settings.themeStyle = BemoPaletteStyle.named(id).id
+        BemoPalette.apply(BemoPaletteStyle.named(id))
+        objectWillChange.send()
+    }
 
     func setLanguage(_ code: String) {
         withAnimation(.easeInOut(duration: 0.2)) {
@@ -185,6 +198,10 @@ final class AppModel: ObservableObject {
         let mix = dailyMix()
         guard !mix.tracks.isEmpty else { return }
         play(tracks: mix.tracks, startAt: 0)
+    }
+
+    func beginEditing(_ track: Track) {
+        editingTrack = track
     }
 
     func toggleFavorite(_ track: Track) {

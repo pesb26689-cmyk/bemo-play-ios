@@ -380,4 +380,70 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         attach(app, "en-27-folder-detail")
     }
 
+
+    // MARK: - Palette styles and song info editing
+
+    func testThemeAndTagEditingJourney() {
+        let app = launchApp(language: "en")
+        XCTAssertTrue(app.buttons["nav.home"].waitForExistence(timeout: 30), "app launched")
+
+        // 1. Edit a song's information from the player.
+        app.buttons["nav.library"].tap()
+        XCTAssertTrue(app.buttons["song.row.Kareem - Night Drive"].waitForExistence(timeout: 10))
+        app.buttons["song.row.Kareem - Night Drive"].tap()
+        XCTAssertTrue(app.staticTexts["player.title"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["player.editInfo"].waitForExistence(timeout: 5), "the player offers Edit info")
+        app.buttons["player.editInfo"].tap()
+
+        let titleField = app.textFields["edit.title.field"]
+        XCTAssertTrue(titleField.waitForExistence(timeout: 10), "the song info sheet opens")
+        attach(app, "en-28-edit-song")
+        titleField.tap()
+        if let current = titleField.value as? String, !current.isEmpty {
+            titleField.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: current.count))
+        }
+        titleField.typeText("Night Drive Edited")
+        app.buttons["edit.save"].tap()
+
+        let playerTitle = app.staticTexts["player.title"]
+        XCTAssertTrue(playerTitle.waitForExistence(timeout: 10))
+        expectation(for: NSPredicate(format: "label == %@", "Night Drive Edited"), evaluatedWith: playerTitle)
+        waitForExpectations(timeout: 10)
+        attach(app, "en-29-edited-player")
+        app.buttons["player.close"].tap()
+
+        // 2. The library shows the new title, and the edit survives a relaunch.
+        XCTAssertTrue(
+            app.buttons["song.row.Night Drive Edited"].waitForExistence(timeout: 10),
+            "the library shows the edited title"
+        )
+        attach(app, "en-30-edited-library")
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(app.buttons["nav.home"].waitForExistence(timeout: 30))
+        app.buttons["nav.library"].tap()
+        XCTAssertTrue(
+            app.buttons["song.row.Night Drive Edited"].waitForExistence(timeout: 15),
+            "the edit is still there after relaunching the app"
+        )
+
+        // 3. Palette styles.
+        app.buttons["nav.home"].tap()
+        app.buttons["home.settings"].tap()
+        XCTAssertTrue(app.staticTexts["Settings"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["settings.theme.ocean"].waitForExistence(timeout: 10), "settings lists the palette styles")
+        app.buttons["settings.theme.ocean"].tap()
+        Thread.sleep(forTimeInterval: 1.0)
+        attach(app, "en-31-theme-ocean")
+        XCTAssertTrue(app.buttons["settings.theme.mint"].waitForExistence(timeout: 5))
+        app.buttons["settings.theme.mint"].tap()
+        Thread.sleep(forTimeInterval: 0.8)
+        attach(app, "en-32-theme-mint")
+        app.buttons["settings.theme.bemo"].tap()
+        Thread.sleep(forTimeInterval: 0.8)
+        attach(app, "en-33-theme-bemo")
+        app.buttons["settings.close"].tap()
+    }
+
 }

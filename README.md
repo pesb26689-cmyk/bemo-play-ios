@@ -19,19 +19,20 @@ no server, and no network code at all.
 | Playback | AVAudioEngine with two player nodes, gapless preload of the next track, configurable crossfade (0–12 s), seek, queue with play-next/append, shuffle, repeat off/all/one, playback speed 0.5×–2× with the pitch kept, background audio, lock screen + Control Center, headphone-unplug pause, interruption handling, sleep timer (minutes or end of track) |
 | Equalizer | Ten bands (31 Hz to 16 kHz, the same layout as the Android app), presets, ±12 dB |
 | Lyrics | Embedded lyrics, `.lrc` sidecar next to the file, in-app editor that saves an `.lrc`; synced highlighting with auto-scroll |
-| Identity | Dark obsidian + neon spectrum, glass cards, artwork-driven player glow, Arabic RTL and English with an in-app language switch, Bemo Play icon |
-| Data | Favourites, playlists, listening statistics, recently played, saved positions (bookmarks), settings, JSON backup export/import |
+| Identity | Dark obsidian + neon spectrum, four palette styles (Bemo, Ocean, Sunset, Mint), glass cards, artwork-driven player glow, Arabic RTL and English with an in-app language switch, Bemo Play icon |
+| Data | Favourites, playlists, listening statistics, recently played, saved positions (bookmarks), song information edits, settings, JSON backup export/import |
 
 ### Deliberately not in this build
 
 These are in the Android app but not here yet, and the app does not pretend otherwise:
 
 - Self-hosted streaming (Navidrome/Subsonic, Jellyfin) and their offline downloads
-- OGG/Vorbis playback (AVFoundation cannot decode it), tag editing, custom artist
-  images, `folder.jpg` covers, online lyrics search (LRCLIB), MusicBrainz and
-  ListenBrainz
+- OGG/Vorbis playback (AVFoundation cannot decode it), writing tags into the audio
+  file itself (edits stay in the app's library), custom artist images,
+  `folder.jpg` covers, online lyrics search (LRCLIB), MusicBrainz and ListenBrainz
 - Multi-select and batch editing, recap share cards, the DJ deck, M3U playlists
-- Home-screen widgets, CarPlay, iCloud sync, iPad-specific layout, palette styles
+- Home-screen widgets, CarPlay, iCloud sync, iPad-specific layout, interface scale
+  and compact mode
 
 `docs/parity-with-android.md` lists every Android function with its status here and
 the evidence for it.

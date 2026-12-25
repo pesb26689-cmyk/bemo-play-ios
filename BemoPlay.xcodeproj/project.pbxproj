@@ -23,6 +23,8 @@
 		FE5594965B2095D7CE0E4ABD /* BemoBackground.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = 3B999BE463F07C3C3B7049D3 /* BemoBackground.swift */; };
 		5F140739F23DE46CE8269B24 /* BemoComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BemoComponents.swift"; path = "BemoComponents.swift"; sourceTree = "<group>"; };
 		35FF22C0894C1CC3C8AE4BB9 /* BemoComponents.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = 5F140739F23DE46CE8269B24 /* BemoComponents.swift */; };
+		EC213B0A63EA4F246A26BC5E /* BemoPaletteStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BemoPaletteStyle.swift"; path = "BemoPaletteStyle.swift"; sourceTree = "<group>"; };
+		F120D946F267DF480E7942D4 /* BemoPaletteStyle.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = EC213B0A63EA4F246A26BC5E /* BemoPaletteStyle.swift */; };
 		2E68E3F09100D32DF8A5713F /* BemoTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BemoTheme.swift"; path = "BemoTheme.swift"; sourceTree = "<group>"; };
 		14E7D315202EFC36AC30F870 /* BemoTheme.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = 2E68E3F09100D32DF8A5713F /* BemoTheme.swift */; };
 		CEAC2608A5113323F80A0D55 /* SongRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SongRow.swift"; path = "SongRow.swift"; sourceTree = "<group>"; };
@@ -35,6 +37,8 @@
 		F9CFFA9B5A0F2F7C8B2641B5 /* DetailViews.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = F62A0A2B73A6978E078817A0 /* DetailViews.swift */; };
 		C1302985A5894FC915EA4DD5 /* DuplicatesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicatesView.swift"; path = "DuplicatesView.swift"; sourceTree = "<group>"; };
 		A3F9CC875C00ABFD8517D764 /* DuplicatesView.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = C1302985A5894FC915EA4DD5 /* DuplicatesView.swift */; };
+		84BE5F4159165A17C2FB1AB6 /* EditSongSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "EditSongSheet.swift"; path = "EditSongSheet.swift"; sourceTree = "<group>"; };
+		F2ACB32FFAD2A7810D01DC32 /* EditSongSheet.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = 84BE5F4159165A17C2FB1AB6 /* EditSongSheet.swift */; };
 		AA0CD09583CC66E88A4B85E9 /* FolderBrowserView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FolderBrowserView.swift"; path = "FolderBrowserView.swift"; sourceTree = "<group>"; };
 		1CB4534123692466376C98B0 /* FolderBrowserView.swift in BemoPlay */ = {isa = PBXBuildFile; fileRef = AA0CD09583CC66E88A4B85E9 /* FolderBrowserView.swift */; };
 		4AA4DCA614188D491F4776FD /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LibraryView.swift"; path = "LibraryView.swift"; sourceTree = "<group>"; };
@@ -111,12 +115,14 @@
 		41BA821FA2A6941B44C82D58 /* PlaybackQueue.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 639E255B139FAD379C88A025 /* PlaybackQueue.swift */; };
 		D3493C00965B3CDE3B645AEB /* BemoBackground.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 3B999BE463F07C3C3B7049D3 /* BemoBackground.swift */; };
 		336D662C6C5CC2872451BD10 /* BemoComponents.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 5F140739F23DE46CE8269B24 /* BemoComponents.swift */; };
+		651C9D92C5D2D63A1985AC84 /* BemoPaletteStyle.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = EC213B0A63EA4F246A26BC5E /* BemoPaletteStyle.swift */; };
 		3E44377310EC5DB16C85BDDA /* BemoTheme.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 2E68E3F09100D32DF8A5713F /* BemoTheme.swift */; };
 		C831F2B1F0BB61D9DE6561A8 /* SongRow.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = CEAC2608A5113323F80A0D55 /* SongRow.swift */; };
 		FA6E8E8C457706F99C402572 /* HomeView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = EC26A3025EA9E50881CFBF9A /* HomeView.swift */; };
 		EA800936CD2ADED9F61F5FD7 /* BookmarksView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = CE5537D1E1B8A552FF6FCEA3 /* BookmarksView.swift */; };
 		5EF711E967D35D13623D9B01 /* DetailViews.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = F62A0A2B73A6978E078817A0 /* DetailViews.swift */; };
 		017AEF4F7231543DB420B4DE /* DuplicatesView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = C1302985A5894FC915EA4DD5 /* DuplicatesView.swift */; };
+		F374C99305A5770BCCDCB46B /* EditSongSheet.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 84BE5F4159165A17C2FB1AB6 /* EditSongSheet.swift */; };
 		EAA2BF55A7927A91DCD87FD4 /* FolderBrowserView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = AA0CD09583CC66E88A4B85E9 /* FolderBrowserView.swift */; };
 		48A4D822A37BC0A361AF4472 /* LibraryView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 4AA4DCA614188D491F4776FD /* LibraryView.swift */; };
 		8187D25698F01C05C9590AC8 /* LyricsView.swift in BemoPlayTests */ = {isa = PBXBuildFile; fileRef = 7A4CB75D7C18218BC412A18E /* LyricsView.swift */; };
@@ -161,6 +167,7 @@
 		807F693F46B892276C2CE0B7 /* Design */ = {isa = PBXGroup; children = (
 				3B999BE463F07C3C3B7049D3 /* BemoBackground.swift */,
 				5F140739F23DE46CE8269B24 /* BemoComponents.swift */,
+				EC213B0A63EA4F246A26BC5E /* BemoPaletteStyle.swift */,
 				2E68E3F09100D32DF8A5713F /* BemoTheme.swift */,
 			); path = "Design"; sourceTree = "<group>"; };
 		3291F8A31365F1150747D418 /* Common */ = {isa = PBXGroup; children = (
@@ -173,6 +180,7 @@
 				CE5537D1E1B8A552FF6FCEA3 /* BookmarksView.swift */,
 				F62A0A2B73A6978E078817A0 /* DetailViews.swift */,
 				C1302985A5894FC915EA4DD5 /* DuplicatesView.swift */,
+				84BE5F4159165A17C2FB1AB6 /* EditSongSheet.swift */,
 				AA0CD09583CC66E88A4B85E9 /* FolderBrowserView.swift */,
 				4AA4DCA614188D491F4776FD /* LibraryView.swift */,
 			); path = "Library"; sourceTree = "<group>"; };
@@ -289,12 +297,14 @@
 				66DF2C957DEB43C7B3BAD068 /* PlaybackQueue.swift in BemoPlay */,
 				FE5594965B2095D7CE0E4ABD /* BemoBackground.swift in BemoPlay */,
 				35FF22C0894C1CC3C8AE4BB9 /* BemoComponents.swift in BemoPlay */,
+				F120D946F267DF480E7942D4 /* BemoPaletteStyle.swift in BemoPlay */,
 				14E7D315202EFC36AC30F870 /* BemoTheme.swift in BemoPlay */,
 				8EA6A99BDBB9E9CE9E1A1196 /* SongRow.swift in BemoPlay */,
 				09AA2E78B48E4236D8543DD2 /* HomeView.swift in BemoPlay */,
 				9E822DB8F956FA5B493ABF12 /* BookmarksView.swift in BemoPlay */,
 				F9CFFA9B5A0F2F7C8B2641B5 /* DetailViews.swift in BemoPlay */,
 				A3F9CC875C00ABFD8517D764 /* DuplicatesView.swift in BemoPlay */,
+				F2ACB32FFAD2A7810D01DC32 /* EditSongSheet.swift in BemoPlay */,
 				1CB4534123692466376C98B0 /* FolderBrowserView.swift in BemoPlay */,
 				7EF097BB10C13E6212A20C24 /* LibraryView.swift in BemoPlay */,
 				A3055A71CF766B4BC71F2B20 /* LyricsView.swift in BemoPlay */,
@@ -345,12 +355,14 @@
 				41BA821FA2A6941B44C82D58 /* PlaybackQueue.swift in BemoPlayTests */,
 				D3493C00965B3CDE3B645AEB /* BemoBackground.swift in BemoPlayTests */,
 				336D662C6C5CC2872451BD10 /* BemoComponents.swift in BemoPlayTests */,
+				651C9D92C5D2D63A1985AC84 /* BemoPaletteStyle.swift in BemoPlayTests */,
 				3E44377310EC5DB16C85BDDA /* BemoTheme.swift in BemoPlayTests */,
 				C831F2B1F0BB61D9DE6561A8 /* SongRow.swift in BemoPlayTests */,
 				FA6E8E8C457706F99C402572 /* HomeView.swift in BemoPlayTests */,
 				EA800936CD2ADED9F61F5FD7 /* BookmarksView.swift in BemoPlayTests */,
 				5EF711E967D35D13623D9B01 /* DetailViews.swift in BemoPlayTests */,
 				017AEF4F7231543DB420B4DE /* DuplicatesView.swift in BemoPlayTests */,
+				F374C99305A5770BCCDCB46B /* EditSongSheet.swift in BemoPlayTests */,
 				EAA2BF55A7927A91DCD87FD4 /* FolderBrowserView.swift in BemoPlayTests */,
 				48A4D822A37BC0A361AF4472 /* LibraryView.swift in BemoPlayTests */,
 				8187D25698F01C05C9590AC8 /* LyricsView.swift in BemoPlayTests */,

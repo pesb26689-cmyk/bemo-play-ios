@@ -227,3 +227,21 @@
 "duplicates.confirm" = "Delete the other copies?";
 "duplicates.deleted" = "%d duplicates deleted";
 "player.speed" = "Speed";
+
+/* Palette styles and song info editing */
+"settings.theme" = "Palette style";
+"theme.style.bemo" = "Bemo";
+"theme.style.ocean" = "Ocean";
+"theme.style.sunset" = "Sunset";
+"theme.style.mint" = "Mint";
+"edit.info" = "Edit info";
+"edit.title" = "Song info";
+"edit.body" = "Change the title, artist, album, album artist or genre. The change is saved in the app's library and stays after a rescan; the audio file itself is not rewritten.";
+"edit.field.title" = "Title";
+"edit.field.artist" = "Artist";
+"edit.field.album" = "Album";
+"edit.field.albumArtist" = "Album artist";
+"edit.field.genre" = "Genre";
+"edit.reset" = "Reset to file";
+"edit.saved" = "Song info saved";
+"edit.reset_done" = "Back to the file's own tags";

@@ -92,6 +92,11 @@ struct SongRow: View {
             } label: {
                 Label(app.t("playlist.add_to"), systemImage: "text.badge.plus")
             }
+            Button {
+                app.beginEditing(track)
+            } label: {
+                Label(app.t("edit.info"), systemImage: "pencil")
+            }
             Divider()
             Button(role: .destructive) {
                 app.library.delete(track)

@@ -43,6 +43,15 @@ struct RootView: View {
             LyricsView()
                 .environmentObject(app)
         }
+        // The player presents the editor itself while it is open, because a sheet
+        // cannot present from behind another sheet.
+        .sheet(item: Binding(
+            get: { app.showNowPlaying ? nil : app.editingTrack },
+            set: { app.editingTrack = $0 }
+        )) { track in
+            EditSongSheet(track: track)
+                .environmentObject(app)
+        }
         .sheet(isPresented: $app.showStats) {
             StatsView()
                 .environmentObject(app)

@@ -42,6 +42,10 @@ struct PlayerView: View {
             BookmarksView()
                 .environmentObject(app)
         }
+        .sheet(item: $app.editingTrack) { track in
+            EditSongSheet(track: track)
+                .environmentObject(app)
+        }
         .captureForUITest("02-player")
         .onAppear { updateGlow() }
         .onChange(of: player.currentTrack?.id) { _ in updateGlow() }
@@ -149,6 +153,18 @@ struct PlayerView: View {
                     .lineLimit(1)
             }
             Spacer()
+            Button {
+                if let track = player.currentTrack { app.beginEditing(track) }
+            } label: {
+                Image(systemName: "pencil")
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundStyle(BemoPalette.textPrimary)
+                    .frame(width: 40, height: 40)
+                    .background(Circle().fill(BemoPalette.cardElevated))
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("player.editInfo")
+
             Button {
                 app.showLyrics = true
             } label: {
