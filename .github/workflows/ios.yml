@@ -26,26 +26,8 @@ jobs:
       - name: Pick a simulator
         id: sim
         run: |
-          UDID=$(xcrun simctl list devices available --json | python3 -c '
-import json, sys
-data = json.load(sys.stdin)
-best = None
-for runtime, devices in data["devices"].items():
-    if "iOS" not in runtime:
-        continue
-    for device in devices:
-        name = device.get("name", "")
-        if not name.startswith("iPhone"):
-            continue
-        if device.get("isAvailable") is False:
-            continue
-        best = device
-        break
-    if best:
-        break
-print(best["udid"] if best else "")
-')
-          if [ -z "$UDID" ]; then echo "no iPhone simulator found"; exit 1; fi
+          UDID=$(python3 -c "import json,subprocess;d=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','--json']));print(next((x['udid'] for r in sorted(d['devices']) if 'iOS' in r for x in d['devices'][r] if x.get('name','').startswith('iPhone') and x.get('isAvailable',True)),''))")
+          if [ -z "$UDID" ]; then echo "no iPhone simulator available"; xcrun simctl list devices available; exit 1; fi
           echo "udid=$UDID" >> "$GITHUB_OUTPUT"
           xcrun simctl list devices available | grep -i iphone | head -5
 
