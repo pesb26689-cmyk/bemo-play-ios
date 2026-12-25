@@ -3,7 +3,7 @@ import Foundation
 /// User settings, persisted in UserDefaults. Everything here is local.
 @MainActor
 final class SettingsStore: ObservableObject {
-    static let equalizerFrequencies: [Float] = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]
+    nonisolated static let equalizerFrequencies: [Float] = [31, 62, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]
 
     @Published var language: String {
         didSet { defaults.set(language, forKey: Keys.language) }
@@ -64,12 +64,12 @@ final class SettingsStore: ObservableObject {
         self.themeStyle = BemoPaletteStyle.named(defaults.string(forKey: Keys.themeStyle) ?? BemoPaletteStyle.fallback.id).id
     }
 
-    static let minSpeed: Double = 0.5
-    static let maxSpeed: Double = 2.0
+    nonisolated static let minSpeed: Double = 0.5
+    nonisolated static let maxSpeed: Double = 2.0
 
     /// Keeps stored gains aligned with the ten bands, so an older five band
     /// setting still loads instead of crashing on an index.
-    static func normalizedGains(_ gains: [Double]) -> [Double] {
+    nonisolated static func normalizedGains(_ gains: [Double]) -> [Double] {
         let count = equalizerFrequencies.count
         if gains.count == count { return gains }
         if gains.count > count { return Array(gains.prefix(count)) }

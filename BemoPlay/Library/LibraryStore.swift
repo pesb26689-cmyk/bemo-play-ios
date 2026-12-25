@@ -425,7 +425,7 @@ final class LibraryStore: ObservableObject {
         return cleaned.isEmpty ? "Imported" : cleaned
     }
 
-    static func identifier(for relativePath: String) -> String {
+    nonisolated static func identifier(for relativePath: String) -> String {
         var hash: UInt64 = 0xcbf29ce484222325
         for byte in relativePath.utf8 {
             hash ^= UInt64(byte)
