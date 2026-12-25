@@ -226,6 +226,7 @@
 "duplicates.keep" = "احتفظ بواحد واحذف الباقي";
 "duplicates.confirm" = "تحذف النسخ التانية؟";
 "duplicates.deleted" = "تم حذف %d نسخة مكررة";
+"duplicates.confirm.body" = "النسخ التانية بتتحذف من الجهاز.";
 "player.speed" = "السرعة";
 
 /* أنماط الألوان وبيانات الأغنية */

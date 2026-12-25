@@ -338,7 +338,9 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         )
         attach(app, "en-22-duplicates")
         XCTAssertTrue(tapIdentifier(app, "duplicates.delete.Live Intro"), "the group offers to delete the extra copies")
-        XCTAssertTrue(tapAny(app, ["Keep one, delete the rest"], timeout: 6), "the confirmation dialog appears")
+        let confirm = app.alerts.buttons["Keep one, delete the rest"]
+        XCTAssertTrue(confirm.waitForExistence(timeout: 10), "the confirmation alert appears")
+        confirm.tap()
         let cleared = app.descendants(matching: .any).matching(identifier: "duplicates.empty").firstMatch
         XCTAssertTrue(
             cleared.waitForExistence(timeout: 10),

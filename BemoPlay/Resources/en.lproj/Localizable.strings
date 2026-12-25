@@ -226,6 +226,7 @@
 "duplicates.keep" = "Keep one, delete the rest";
 "duplicates.confirm" = "Delete the other copies?";
 "duplicates.deleted" = "%d duplicates deleted";
+"duplicates.confirm.body" = "The other copies are deleted from this device.";
 "player.speed" = "Speed";
 
 /* Palette styles and song info editing */

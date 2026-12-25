@@ -48,13 +48,12 @@ struct DuplicatesView: View {
             .scrollIndicators(.hidden)
         }
         .captureForUITest("12-duplicates")
-        .confirmationDialog(
+        .alert(
             app.t("duplicates.confirm"),
             isPresented: Binding(
                 get: { pendingGroup != nil },
                 set: { if !$0 { pendingGroup = nil } }
-            ),
-            titleVisibility: .visible
+            )
         ) {
             Button(app.t("duplicates.keep"), role: .destructive) {
                 if let group = pendingGroup { deleteExtras(in: group) }
@@ -63,6 +62,8 @@ struct DuplicatesView: View {
             Button(app.t("common.cancel"), role: .cancel) {
                 pendingGroup = nil
             }
+        } message: {
+            Text(app.t("duplicates.confirm.body"))
         }
     }
 
