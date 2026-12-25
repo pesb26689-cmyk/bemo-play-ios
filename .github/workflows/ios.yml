@@ -23,13 +23,38 @@ jobs:
           xcodebuild -version
           swift --version
 
-      - name: Pick a simulator
+      - name: Pick the newest iPhone simulator
         id: sim
         run: |
-          UDID=$(python3 -c "import json,subprocess;d=json.loads(subprocess.check_output(['xcrun','simctl','list','devices','available','--json']));print(next((x['udid'] for r in sorted(d['devices']) if 'iOS' in r for x in d['devices'][r] if x.get('name','').startswith('iPhone') and x.get('isAvailable',True)),''))")
-          if [ -z "$UDID" ]; then echo "no iPhone simulator available"; xcrun simctl list devices available; exit 1; fi
-          echo "udid=$UDID" >> "$GITHUB_OUTPUT"
-          xcrun simctl list devices available | grep -i iphone | head -5
+          python3 - <<'PYCODE' >> "$GITHUB_OUTPUT"
+          import json, re, subprocess
+          data = json.loads(subprocess.check_output(["xcrun", "simctl", "list", "devices", "available", "--json"]))
+          def version_key(runtime):
+              found = re.findall(r"iOS-(\d+)-(\d+)", runtime)
+              return (int(found[0][0]), int(found[0][1])) if found else (0, 0)
+          best = None
+          for runtime in sorted(data["devices"], key=version_key, reverse=True):
+              if "iOS" not in runtime:
+                  continue
+              for device in data["devices"][runtime]:
+                  if not device.get("name", "").startswith("iPhone"):
+                      continue
+                  if device.get("isAvailable") is False:
+                      continue
+                  best = (runtime, device)
+                  break
+              if best:
+                  break
+          if not best:
+              print("udid=")
+          else:
+              runtime, device = best
+              print("udid=" + device["udid"])
+              print("name=" + device["name"])
+              print("runtime=" + runtime.split(".")[-1])
+          PYCODE
+          echo "chosen: ${{ steps.sim.outputs.name }} on ${{ steps.sim.outputs.runtime }}"
+          if [ -z "${{ steps.sim.outputs.udid }}" ]; then echo "no iPhone simulator available"; xcrun simctl list devices available; exit 1; fi
 
       - name: Build for simulator
         run: |
@@ -85,6 +110,9 @@ jobs:
           fi
           ls -la artifacts/screenshots || true
           xcrun simctl io "$UDID" screenshot artifacts/simulator-final.png || true
+          mkdir -p artifacts/ui-test-attachments
+          xcrun xcresulttool export attachments --path TestResults/ui.xcresult --output-path artifacts/ui-test-attachments 2>&1 | tail -5 || true
+          find artifacts/ui-test-attachments -name '*.png' | head -20 || true
 
       - name: Upload screenshots
         if: always()

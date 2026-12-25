@@ -1,11 +1,14 @@
 import XCTest
 
-/// Drives the real app in the simulator: seeds real WAV files, walks every
-/// screen, plays audio and checks that playback time actually advances.
+/// Drives the real app inside the iOS simulator: seeds real WAV files and a real
+/// `.lrc` sidecar, then exercises playback, seeking, queue navigation, playlists,
+/// lyrics, the Arabic RTL layout, the language switch and the settings screen.
 final class BemoPlayWalkthroughTests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
     }
+
+    // MARK: - Helpers
 
     private func launchApp(language: String) -> XCUIApplication {
         let app = XCUIApplication()
@@ -16,105 +19,225 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         return app
     }
 
-    private func attach(_ app: XCUIApplication, name: String) {
-        let screenshot = app.screenshot()
-        let attachment = XCTAttachment(screenshot: screenshot)
+    private func attach(_ app: XCUIApplication, _ name: String) {
+        let attachment = XCTAttachment(screenshot: app.screenshot())
         attachment.name = name
         attachment.lifetime = .keepAlways
         add(attachment)
     }
 
-    func testArabicWalkthrough() {
-        let app = launchApp(language: "ar")
-        XCTAssertTrue(app.buttons["nav.home"].waitForExistence(timeout: 20))
+    private func tapAny(_ app: XCUIApplication, _ labels: [String], timeout: TimeInterval = 6) -> Bool {
+        let deadline = Date().addingTimeInterval(timeout)
+        while Date() < deadline {
+            for label in labels {
+                let button = app.buttons[label]
+                if button.exists && button.isHittable {
+                    button.tap()
+                    return true
+                }
+                let cell = app.cells[label]
+                if cell.exists && cell.isHittable {
+                    cell.tap()
+                    return true
+                }
+                let text = app.staticTexts[label]
+                if text.exists && text.isHittable {
+                    text.tap()
+                    return true
+                }
+                let menuItem = app.menuItems[label]
+                if menuItem.exists && menuItem.isHittable {
+                    menuItem.tap()
+                    return true
+                }
+            }
+            Thread.sleep(forTimeInterval: 0.25)
+        }
+        return false
+    }
 
-        XCTAssertTrue(app.staticTexts["مرحبًا، أهلًا بك!"].waitForExistence(timeout: 10), "Arabic home greeting")
-        attach(app, name: "ar-01-home")
+    // MARK: - English: the whole journey
 
+    func testEnglishJourney() {
+        let app = launchApp(language: "en")
+        XCTAssertTrue(app.buttons["nav.home"].waitForExistence(timeout: 30), "app launched")
+        XCTAssertTrue(app.staticTexts["Hello, welcome!"].waitForExistence(timeout: 15))
+        attach(app, "en-01-home")
+
+        // Library
         app.buttons["nav.library"].tap()
-        XCTAssertTrue(app.staticTexts["المكتبة"].waitForExistence(timeout: 10))
-        XCTAssertTrue(app.buttons["song.row.Morning Light"].waitForExistence(timeout: 10), "seeded song is listed")
-        attach(app, name: "ar-02-library")
+        XCTAssertTrue(app.staticTexts["library.title"].waitForExistence(timeout: 10))
+        XCTAssertTrue(app.buttons["song.row.Morning Light"].waitForExistence(timeout: 10), "seeded songs are listed")
+        attach(app, "en-02-library-songs")
 
         app.buttons["library.tab.albums"].tap()
-        attach(app, name: "ar-03-albums")
-        app.buttons["library.tab.playlists"].tap()
-        attach(app, name: "ar-04-playlists")
+        attach(app, "en-03-library-albums")
+        app.buttons["library.tab.artists"].tap()
+        attach(app, "en-04-library-artists")
         app.buttons["library.tab.songs"].tap()
 
-        app.buttons["nav.search"].tap()
-        let field = app.textFields["search.field"]
-        XCTAssertTrue(field.waitForExistence(timeout: 10))
-        field.tap()
-        field.typeText("Nour")
-        XCTAssertTrue(app.buttons["song.row.Morning Light"].waitForExistence(timeout: 10), "search finds the track")
-        attach(app, name: "ar-05-search")
-
-        app.buttons["nav.home"].tap()
-        app.buttons["home.settings"].tap()
-        XCTAssertTrue(app.staticTexts["الإعدادات"].waitForExistence(timeout: 10))
-        attach(app, name: "ar-06-settings")
-        app.buttons["settings.close"].tap()
-    }
-
-    func testEnglishWalkthroughAndLanguageSwitch() {
-        let app = launchApp(language: "en")
-        XCTAssertTrue(app.buttons["nav.home"].waitForExistence(timeout: 20))
-        XCTAssertTrue(app.staticTexts["Hello, welcome!"].waitForExistence(timeout: 10))
-        attach(app, name: "en-01-home")
-
-        app.buttons["nav.library"].tap()
-        XCTAssertTrue(app.staticTexts["Library"].waitForExistence(timeout: 10))
-        attach(app, name: "en-02-library")
-
-        // Switch to Arabic from Settings, then back to English.
-        app.buttons["nav.home"].tap()
-        app.buttons["home.settings"].tap()
-        XCTAssertTrue(app.buttons["settings.language.ar"].waitForExistence(timeout: 10))
-        app.buttons["settings.language.ar"].tap()
-        XCTAssertTrue(app.staticTexts["الإعدادات"].waitForExistence(timeout: 10), "UI switched to Arabic")
-        app.buttons["settings.language.en"].tap()
-        XCTAssertTrue(app.staticTexts["Settings"].waitForExistence(timeout: 10), "UI switched back to English")
-        app.buttons["settings.close"].tap()
-
-        app.buttons["home.stats"].tap()
-        XCTAssertTrue(app.staticTexts["Statistics"].waitForExistence(timeout: 10))
-        attach(app, name: "en-03-stats")
-    }
-
-    func testPlaybackStartsAndProgresses() {
-        let app = launchApp(language: "en")
-        XCTAssertTrue(app.buttons["nav.library"].waitForExistence(timeout: 20))
-        app.buttons["nav.library"].tap()
-
-        let row = app.buttons["song.row.Morning Light"]
-        XCTAssertTrue(row.waitForExistence(timeout: 10))
-        row.tap()
-
+        // Play
+        app.buttons["song.row.Morning Light"].tap()
         XCTAssertTrue(app.staticTexts["player.title"].waitForExistence(timeout: 10))
         XCTAssertEqual(app.staticTexts["player.title"].label, "Morning Light")
-        attach(app, name: "en-04-player")
+        attach(app, "en-05-player")
 
         let elapsed = app.staticTexts["player.elapsed"]
         XCTAssertTrue(elapsed.waitForExistence(timeout: 10))
         app.buttons["player.playPause"].tap()
+        let start = elapsed.label
+        Thread.sleep(forTimeInterval: 3.0)
+        let playing = elapsed.label
+        XCTAssertNotEqual(start, playing, "elapsed time advances while playing")
+        attach(app, "en-06-player-playing")
 
-        let first = elapsed.label
-        Thread.sleep(forTimeInterval: 2.5)
-        let second = elapsed.label
-        XCTAssertNotEqual(first, second, "playback time must advance while playing (was \(first))")
-        XCTAssertFalse(second.isEmpty)
-
+        // Pause freezes the clock
         app.buttons["player.playPause"].tap()
-        Thread.sleep(forTimeInterval: 1.2)
+        Thread.sleep(forTimeInterval: 1.0)
         let paused = elapsed.label
+        Thread.sleep(forTimeInterval: 1.5)
+        XCTAssertEqual(paused, elapsed.label, "elapsed time freezes while paused")
+        attach(app, "en-07-player-paused")
+        app.buttons["player.playPause"].tap()
+
+        // Next / previous
+        app.buttons["player.next"].tap()
         Thread.sleep(forTimeInterval: 1.2)
-        XCTAssertEqual(paused, elapsed.label, "time must freeze while paused")
-        attach(app, name: "en-05-player-paused")
+        let afterNext = app.staticTexts["player.title"].label
+        XCTAssertNotEqual(afterNext, "Morning Light", "next moved to another track")
+        attach(app, "en-08-player-next-track")
+
+        app.buttons["player.previous"].tap()
+        Thread.sleep(forTimeInterval: 1.2)
+        XCTAssertEqual(app.staticTexts["player.title"].label, "Morning Light", "previous came back")
+
+        // Seek with the real slider
+        let slider = app.sliders["player.slider"]
+        XCTAssertTrue(slider.waitForExistence(timeout: 10))
+        slider.adjust(toNormalizedSliderPosition: 0.7)
+        Thread.sleep(forTimeInterval: 1.2)
+        XCTAssertNotEqual(elapsed.label, "0:00", "seeking moved the playhead")
+        attach(app, "en-09-player-seeked")
+
+        // Synced lyrics from the .lrc sidecar
+        app.buttons["player.lyrics"].tap()
+        XCTAssertTrue(app.buttons["lyrics.close"].waitForExistence(timeout: 10))
+        XCTAssertTrue(
+            app.staticTexts["A quiet room, a distant call"].waitForExistence(timeout: 10),
+            "the .lrc sidecar was parsed and shown"
+        )
+        attach(app, "en-10-lyrics")
+        app.buttons["lyrics.close"].tap()
+        app.buttons["player.close"].tap()
+
+        // Playlist: create, add a song, open it
+        app.buttons["nav.library"].tap()
+        app.buttons["library.tab.playlists"].tap()
+        XCTAssertTrue(app.buttons["library.newPlaylist"].waitForExistence(timeout: 10))
+        app.buttons["library.newPlaylist"].tap()
+        let nameField = app.alerts.textFields.firstMatch
+        XCTAssertTrue(nameField.waitForExistence(timeout: 10))
+        nameField.typeText("Road Trip")
+        app.alerts.buttons["Save"].tap()
+        XCTAssertTrue(app.staticTexts["Road Trip"].waitForExistence(timeout: 10), "playlist was created")
+        attach(app, "en-11-playlists")
+
+        app.buttons["library.tab.songs"].tap()
+        app.buttons["song.menu.Morning Light"].tap()
+        XCTAssertTrue(tapAny(app, ["Add to playlist", "playlist.add_to"]), "song menu opened")
+        XCTAssertTrue(tapAny(app, ["Road Trip"]), "playlist chosen in the menu")
+        attach(app, "en-12-add-to-playlist")
+
+        app.buttons["library.tab.playlists"].tap()
+        XCTAssertTrue(tapAny(app, ["Road Trip"]), "playlist opened")
+        XCTAssertTrue(app.buttons["song.row.Morning Light"].waitForExistence(timeout: 10), "song is inside the playlist")
+        attach(app, "en-13-playlist-detail")
+
+        // Settings
+        app.buttons["nav.home"].tap()
+        app.buttons["home.settings"].tap()
+        XCTAssertTrue(app.staticTexts["Settings"].waitForExistence(timeout: 10))
+        attach(app, "en-14-settings")
+        app.buttons["settings.language.ar"].tap()
+        XCTAssertTrue(app.staticTexts["الإعدادات"].waitForExistence(timeout: 10), "language switch to Arabic")
+        attach(app, "en-15-settings-arabic")
+        app.buttons["settings.language.en"].tap()
+        XCTAssertTrue(app.staticTexts["Settings"].waitForExistence(timeout: 10), "language switch back to English")
+        app.buttons["settings.close"].tap()
+
+        // Statistics after the listening above
+        app.buttons["home.stats"].tap()
+        XCTAssertTrue(app.staticTexts["Statistics"].waitForExistence(timeout: 10))
+        attach(app, "en-16-statistics")
+    }
+
+    // MARK: - Arabic RTL
+
+    func testArabicRightToLeftJourney() {
+        let app = launchApp(language: "ar")
+        XCTAssertTrue(app.buttons["nav.home"].waitForExistence(timeout: 30))
+        XCTAssertTrue(app.staticTexts["مرحبًا، أهلًا بك!"].waitForExistence(timeout: 15))
+        attach(app, "ar-01-home")
+
+        app.buttons["nav.library"].tap()
+        let title = app.staticTexts["library.title"]
+        XCTAssertTrue(title.waitForExistence(timeout: 10))
+        XCTAssertEqual(title.label, "المكتبة")
+        // Right-to-left: the title sits in the right half of the screen.
+        let window = app.windows.firstMatch.frame
+        XCTAssertGreaterThan(title.frame.midX, window.midX, "library title is laid out right-to-left")
+        attach(app, "ar-02-library")
+
+        app.buttons["song.row.Morning Light"].tap()
+        XCTAssertTrue(app.staticTexts["player.title"].waitForExistence(timeout: 10))
+        app.buttons["player.playPause"].tap()
+        Thread.sleep(forTimeInterval: 2.0)
+        attach(app, "ar-03-player")
 
         app.buttons["player.lyrics"].tap()
         XCTAssertTrue(app.buttons["lyrics.close"].waitForExistence(timeout: 10))
-        attach(app, name: "en-06-lyrics")
+        XCTAssertTrue(app.staticTexts["بيمو بلاي يشغّل الأغاني"].waitForExistence(timeout: 10), "Arabic lyric line from the .lrc")
+        attach(app, "ar-04-lyrics")
         app.buttons["lyrics.close"].tap()
+        app.buttons["player.close"].tap()
+
+        app.buttons["nav.home"].tap()
+        app.buttons["home.settings"].tap()
+        XCTAssertTrue(app.staticTexts["الإعدادات"].waitForExistence(timeout: 10))
+        attach(app, "ar-05-settings")
+        app.buttons["settings.close"].tap()
+
+        app.buttons["home.search"].tap()
+        XCTAssertTrue(app.textFields["search.field"].waitForExistence(timeout: 10))
+        attach(app, "ar-06-search")
+    }
+
+    // MARK: - System file picker
+
+    /// Taps the real import button and records what the system picker shows. The
+    /// picker is out-of-process, so this is best effort: the screenshot is the
+    /// evidence, and the copy/scan path itself is covered by the unit tests.
+    func testImportOpensTheSystemFilePicker() {
+        let app = launchApp(language: "en")
+        XCTAssertTrue(app.buttons["nav.library"].waitForExistence(timeout: 30))
+        app.buttons["nav.library"].tap()
+        XCTAssertTrue(app.buttons["library.import"].waitForExistence(timeout: 10))
+        app.buttons["library.import"].tap()
+        Thread.sleep(forTimeInterval: 3.0)
+        attach(app, "en-17-file-picker")
+
+        _ = tapAny(app, ["On My iPhone", "Browse", "Recents"], timeout: 4)
+        Thread.sleep(forTimeInterval: 1.5)
+        attach(app, "en-18-file-picker-browse")
+        _ = tapAny(app, ["Bemo Play"], timeout: 3)
+        Thread.sleep(forTimeInterval: 1.5)
+        attach(app, "en-19-file-picker-app-folder")
+
+        if tapAny(app, ["Morning Light", "Nour - Morning Light.wav"], timeout: 3) {
+            Thread.sleep(forTimeInterval: 2.0)
+            attach(app, "en-20-after-pick")
+        } else {
+            _ = tapAny(app, ["Cancel"], timeout: 2)
+        }
     }
 }

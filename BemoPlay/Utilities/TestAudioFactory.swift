@@ -56,5 +56,16 @@ enum TestAudioFactory {
             .init(fileName: "Kareem - Silver Line.wav", seconds: 4, frequency: 392)
         ]
         for spec in specs { try write(spec, to: directory) }
+        // A real .lrc sidecar so the lyrics screen is exercised with synced lyrics.
+        let lrc = """
+        [ti:Morning Light]
+        [ar:Nour]
+        [00:00.20]Morning light upon the wall
+        [00:02.00]A quiet room, a distant call
+        [00:04.00]بيمو بلاي يشغّل الأغاني
+        [00:05.50]كل حاجة على الجهاز
+        """
+        let lrcURL = directory.appendingPathComponent("Nour - Morning Light.lrc")
+        try lrc.write(to: lrcURL, atomically: true, encoding: .utf8)
     }
 }
