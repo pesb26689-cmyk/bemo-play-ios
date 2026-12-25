@@ -125,9 +125,15 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         // Synced lyrics from the .lrc sidecar
         app.buttons["player.lyrics"].tap()
         XCTAssertTrue(app.buttons["lyrics.close"].waitForExistence(timeout: 10))
+        // The view auto-scrolls to the line that is playing, so assert on the marker
+        // plus the last line rather than a line that has scrolled out of view.
         XCTAssertTrue(
-            app.staticTexts["A quiet room, a distant call"].waitForExistence(timeout: 10),
-            "the .lrc sidecar was parsed and shown"
+            app.staticTexts["Synced lyrics"].waitForExistence(timeout: 10),
+            "the .lrc sidecar was parsed and shown as synced lyrics"
+        )
+        XCTAssertTrue(
+            app.staticTexts["كل حاجة على الجهاز"].waitForExistence(timeout: 10),
+            "a lyric line from the .lrc is on screen"
         )
         attach(app, "en-10-lyrics")
         app.buttons["lyrics.close"].tap()
