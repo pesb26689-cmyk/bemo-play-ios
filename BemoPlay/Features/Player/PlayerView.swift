@@ -22,6 +22,22 @@ struct PlayerView: View {
         .padding(.top, 8)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(backdrop)
+        .sheet(isPresented: $app.showLyrics) {
+            LyricsView()
+                .environmentObject(app)
+        }
+        .sheet(isPresented: $app.showQueue) {
+            QueueView()
+                .environmentObject(app)
+        }
+        .sheet(isPresented: $app.showEqualizer) {
+            EqualizerView()
+                .environmentObject(app)
+        }
+        .sheet(isPresented: $app.showSleepTimer) {
+            SleepTimerView()
+                .environmentObject(app)
+        }
         .captureForUITest("02-player")
         .onAppear { updateGlow() }
         .onChange(of: player.currentTrack?.id) { _ in updateGlow() }

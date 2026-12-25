@@ -66,6 +66,10 @@ struct SettingsView: View {
             AboutView()
                 .environmentObject(app)
         }
+        .sheet(isPresented: $app.showEqualizer) {
+            EqualizerView()
+                .environmentObject(app)
+        }
     }
 
     private var header: some View {

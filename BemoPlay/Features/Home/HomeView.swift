@@ -119,7 +119,16 @@ struct HomeView: View {
     }
 
     @ViewBuilder private var content: some View {
-        if app.library.tracks.isEmpty {
+        if app.library.tracks.isEmpty && app.library.isScanning {
+            HStack(spacing: 10) {
+                ProgressView().tint(BemoPalette.accentSoft)
+                Text(app.t("library.scanning"))
+                    .font(BemoFont.body(13))
+                    .foregroundStyle(BemoPalette.textSecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 18)
+        } else if app.library.tracks.isEmpty {
             EmptyStateCard(
                 title: app.t("library.empty.title"),
                 message: app.t("library.empty.body"),

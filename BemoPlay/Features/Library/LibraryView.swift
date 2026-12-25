@@ -98,6 +98,20 @@ struct LibraryView: View {
     }
 
     @ViewBuilder private var content: some View {
+        if app.library.tracks.isEmpty && app.library.isScanning {
+            HStack(spacing: 10) {
+                ProgressView().tint(BemoPalette.accentSoft)
+                Text(app.t("library.scanning"))
+                    .font(BemoFont.body(13))
+                    .foregroundStyle(BemoPalette.textSecondary)
+            }
+            .padding(.vertical, 18)
+        } else {
+            tabContent
+        }
+    }
+
+    @ViewBuilder private var tabContent: some View {
         switch tab {
         case .songs:
             if sortedTracks.isEmpty {

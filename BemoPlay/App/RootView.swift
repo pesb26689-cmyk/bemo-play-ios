@@ -34,20 +34,13 @@ struct RootView: View {
             SettingsView()
                 .environmentObject(app)
         }
-        .sheet(isPresented: $app.showLyrics) {
+        // Lyrics opened from a song menu in the library. When the player is on screen the
+        // player presents them itself, because a sheet cannot present from behind another.
+        .sheet(isPresented: Binding(
+            get: { app.showLyrics && !app.showNowPlaying },
+            set: { app.showLyrics = $0 }
+        )) {
             LyricsView()
-                .environmentObject(app)
-        }
-        .sheet(isPresented: $app.showQueue) {
-            QueueView()
-                .environmentObject(app)
-        }
-        .sheet(isPresented: $app.showEqualizer) {
-            EqualizerView()
-                .environmentObject(app)
-        }
-        .sheet(isPresented: $app.showSleepTimer) {
-            SleepTimerView()
                 .environmentObject(app)
         }
         .sheet(isPresented: $app.showStats) {

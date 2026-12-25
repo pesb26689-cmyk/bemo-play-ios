@@ -100,7 +100,9 @@ final class BemoPlayWalkthroughTests: XCTestCase {
         attach(app, "en-07-player-paused")
         app.buttons["player.playPause"].tap()
 
-        // Next / previous
+        // Next / previous. Morning Light is the last track in the queue, so switch
+        // repeat to "all" first (which also exercises the repeat control).
+        app.buttons["player.repeat"].tap()
         app.buttons["player.next"].tap()
         let titleLabel = app.staticTexts["player.title"]
         expectation(for: NSPredicate(format: "label != %@", "Morning Light"), evaluatedWith: titleLabel)
